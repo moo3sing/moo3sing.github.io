@@ -20,6 +20,70 @@ const server = http.createServer((req,res) => {
   fs.createReadStream(file).pipe(res);
 });
 
+async function checkSeasonWrapUp(browser, base, snapshot) {
+  const {SEASON_END} = await import('../assets/live-target.js');
+  const {rankingView} = await import('../assets/ranking-view.js');
+  const {rankLabel} = await import('../assets/ranking-exceptions.js');
+  const context = await browser.newContext({timezoneId:'Asia/Seoul',viewport:{width:390,height:650},colorScheme:'light'});
+  try {
+    const page = await context.newPage();
+    await page.clock.install({time:new Date(SEASON_END-2000)});
+    await page.clock.pauseAt(new Date(SEASON_END-1000));
+    await page.goto(base + '/?v=20261201');
+    await page.waitForSelector('#content:visible');
+    await page.clock.runFor(999);
+    assert.equal(await page.locator('#season-wrap-up').isVisible(),false);
+    const refresh = page.waitForRequest(req=>req.url().includes('/assets/data/ranking.json?season=20261201-'));
+    await page.clock.runFor(1);
+    await refresh;
+    const popup = page.getByRole('dialog',{name:'고생하셨습니다!'});
+    await popup.waitFor();
+    await page.locator('#season-stats:visible').waitFor();
+    assert.equal(await popup.locator('.season-confetti i').count(),36);
+    const summary = await (await context.request.get(base + '/assets/data/season-summary.json')).json();
+    assert.equal(await popup.locator('#season-observations').innerText(),summary.observationCount+'회');
+    assert.equal(await popup.locator('#season-days').innerText(),summary.observedDays+'일');
+    const change = summary.lastUsers - summary.firstUsers;
+    assert.equal(await popup.locator('#season-growth').innerText(),`${change>0?'+':''}${change.toLocaleString('ko-KR')}명`);
+    assert.match(await popup.locator('#season-archive-period').innerText(),/첫 관측 9월 30일 · 마지막 관측 11월 30일/);
+    for (const [index,model] of ['rank','ratio','minmax','log'].entries()) {
+      const row = rankingView(snapshot,model,'actual',new Date(SEASON_END)).ranked.find(item=>item.soopId==='singgyul');
+      assert.equal(await popup.locator('#season-ranks dd').nth(index).innerText(),rankLabel(row.rankRange,row.predictedRank)+'위');
+    }
+    for (const width of [1440,390,320]) {
+      await page.setViewportSize({width,height:650});
+      assert.equal(await popup.evaluate(element=>element.scrollWidth>element.clientWidth),false);
+      if (process.env.SCREENSHOT_DIR && width!==320) {
+        fs.mkdirSync(process.env.SCREENSHOT_DIR,{recursive:true});
+        await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,`pages-wrap-up-${width}.png`)});
+      }
+    }
+    await page.keyboard.press('Escape');
+    await popup.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'마무리 다시 보기'}).click();
+    await popup.waitFor();
+    await popup.getByRole('button',{name:'닫기'}).click();
+    await popup.waitFor({state:'hidden'});
+
+    // The previous HTML can reach the new popup once its old script URL revalidates.
+    const cached = await context.newPage();
+    await cached.emulateMedia({reducedMotion:'reduce'});
+    await cached.clock.setFixedTime(new Date(SEASON_END));
+    await cached.route(base + '/',async route=>{
+      const response=await route.fetch();
+      const html=(await response.text())
+        .replace('<link rel="stylesheet" href="/assets/season-wrap-up.css?v=20261201">','')
+        .replace('simulation-ui.js?v=20261201-wrap-up','simulation-ui.js?v=20261122-ranks');
+      await route.fulfill({response,body:html});
+    });
+    await cached.goto(base + '/');
+    await cached.getByRole('dialog',{name:'고생하셨습니다!'}).waitFor();
+    await cached.locator('#season-stats:visible').waitFor();
+    assert.equal(await cached.locator('link[href*="season-wrap-up.css"]').count(),1);
+    assert.equal(await cached.locator('.season-confetti i').count(),0);
+  } finally {await context.close();}
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const base = process.env.BASE_URL || `http://127.0.0.1:${server.address().port}`;
@@ -211,6 +275,7 @@ const server = http.createServer((req,res) => {
       }
     }
     assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);assert.deepEqual(externalAPI,[]);
-    console.log('Pages: routes, unchanged JSON, home goals/ranks/charts, all ranking models, mobile, dark mode, no exposed backend, no API calls: PASS');
+    await checkSeasonWrapUp(browser,base,sourceSnapshot);
+    console.log('Pages: routes, unchanged JSON, goals/ranks/charts, ranking models, mobile, dark mode, season cutoff, no exposed backend, no API calls: PASS');
   } finally {await browser.close();}
 })().catch(error => {console.error(error);process.exitCode=1;}).finally(() => server.close());

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Build a public-only Pages artifact without changing any calculation module."""
 import argparse
+import json
 import shutil
 from pathlib import Path
+
+if __package__:
+    from .season_summary import season_summary
+else:
+    from season_summary import season_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKED = {'.py', '.pyc', '.env', '.log', '.key', '.pem', '.db', '.bak', '.lock', '.tmp'}
@@ -32,6 +38,10 @@ def build(output=ROOT/'_site'):
         target = output/source.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+    summary = season_summary(ROOT)
+    if summary:
+        (output/'assets/data/season-summary.json').write_text(
+            json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     (output/'.nojekyll').touch()
     return output
 

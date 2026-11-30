@@ -5,18 +5,30 @@ import {updateTrends} from './trend-ui.js?v=20261112-partial';
 import {viewerOnlyReference} from './viewer-reference.js?v=20261112-seven';
 import {MODELS} from './ranking.js';
 import {rankingView,latestObservation} from './ranking-view.js?v=20261113-time';
+import {setupSeasonWrapUp} from './season-wrap-up.js';
 let snapshot;
+let seasonEnded=false,requestNumber=0;
+const wrapUp=setupSeasonWrapUp(()=>{
+ seasonEnded=true;
+ if(snapshot)render();
+ load();
+});
 function render(){
- const calculationTime=new Date(),scenarios=goalScenarios(snapshot,calculationTime),r=scenarios.recent,original=scenarios.original,conservative=scenarios.conservative,ended=r.horizon.ended;
+ const calculationTime=new Date();
+ const rankObserved=latestObservation(snapshot),rankDate=el('current-ranks-observed');
+ const currentRanks=Object.keys(MODELS).map(key=>{
+  const row=rankingView(snapshot,key,'actual',calculationTime).ranked.find(candidate=>candidate.soopId==='singgyul');
+  return {key,label:MODELS[key].label+(key==='log'?' · 실험':''),rank:row?rankLabel(row.rankRange,row.predictedRank)+'위':'산정 대기'};
+ });
+ wrapUp.update(rankObserved,currentRanks);
+ const scenarios=goalScenarios(snapshot,calculationTime),r=scenarios.recent,original=scenarios.original,conservative=scenarios.conservative,ended=r.horizon.ended;
  const selectedModel=r.models.find(m=>m.model===r.safeModel);
  el('content').hidden=false;el('retry').hidden=true;
- el('current-model-ranks').replaceChildren(...Object.keys(MODELS).map(model=>{
-  const row=rankingView(snapshot,model,'actual',calculationTime).ranked.find(row=>row.soopId==='singgyul');
-  const card=document.createElement('div');card.dataset.currentModel=model;
-  card.innerHTML=`<span>${MODELS[model].label}${model==='log'?' · 실험':''}</span><strong>${row?rankLabel(row.rankRange,row.predictedRank)+'<small>위</small>':'산정 대기'}</strong>`;
+ el('current-model-ranks').replaceChildren(...currentRanks.map(({key,label,rank})=>{
+  const card=document.createElement('div');card.dataset.currentModel=key;
+  card.innerHTML=`<span>${label}</span><strong>${rank.endsWith('위')?rank.slice(0,-1)+'<small>위</small>':rank}</strong>`;
   return card;
  }));
- const rankObserved=latestObservation(snapshot),rankDate=el('current-ranks-observed');
  rankDate.setAttribute('datetime',rankObserved);
  rankDate.textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(rankObserved))+' KST';
  el('status').textContent=ended?'2026 심사 기간 종료':snapshot.status==='stale'?'최근 수집에 실패하여 마지막 정상 데이터를 표시합니다.':'';
@@ -85,7 +97,23 @@ function render(){
  el('limits').textContent=`후원 통계 비공개 ${r.pendingCount}명은 산정 대기입니다. 최근 월별 자료가 불완전한 ${fallback}명은 사용 가능한 월 또는 기존 대체 추세를 사용합니다. 후원자는 월별 고유 수를 합산하지 않고 연간 실제 증가와 보수적 기준을 혼합한 추정입니다.`;
  if(el('trends')){try{updateTrends(snapshot,r.safeModel);}catch(error){console.error('추이 표시 실패',error);el('trend-empty').hidden=false;el('trend-empty').textContent='추이 자료를 표시하지 못했습니다. 현재 목표와 순위는 위에서 확인할 수 있습니다.';el('trend-body').hidden=true;}}
 }
-async function load(){try{const response=await fetch('/assets/data/ranking.json',{cache:'no-store'});if(!response.ok)throw new Error('데이터를 불러오지 못했습니다.');snapshot=await response.json();render();}catch(error){el('status').textContent=error.message;el('retry').hidden=false;}}
+async function load(){
+ const request=++requestNumber;
+ const version=seasonEnded?`?season=20261201-${Math.floor(Date.now()/60000)}`:'';
+ try{
+  const response=await fetch('/assets/data/ranking.json'+version,{cache:'no-store'});
+  if(!response.ok)throw new Error('데이터를 불러오지 못했습니다.');
+  const next=await response.json();
+  if(request!==requestNumber)return;
+  snapshot=next;
+  render();
+ }catch(error){
+  if(request!==requestNumber)return;
+  wrapUp.unavailable();
+  el('status').textContent=error.message;el('retry').hidden=false;
+ }
+}
 el('retry').addEventListener('click',load);
 el('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';el('theme').textContent=dark?'라이트 모드':'다크 모드';});
-load();setInterval(load,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+if(!seasonEnded)load();
+setInterval(load,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});

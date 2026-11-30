@@ -1,15 +1,16 @@
 import {fixedSupportScores, calculateForecastRanking, minimumAdditional, rankForAdditional} from './simulation.js';
 import {SIMULATION_CONFIG} from './simulation-config.js';
 import {top70Reservations,rankBounds,fixedSupportCandidates} from './ranking-exceptions.js?v=20261019-fixed';
-const DAY=86400000, START=Date.parse('2026-10-01T00:00:00+09:00'), NOV=Date.parse('2026-11-01T00:00:00+09:00'), END=Date.parse('2026-12-01T00:00:00+09:00');
+const DAY=86400000, START=Date.parse('2026-10-01T00:00:00+09:00'), NOV=Date.parse('2026-11-01T00:00:00+09:00');
+export const SEASON_END=Date.parse('2026-12-01T00:00:00+09:00');
 export function calendarHorizon(now=new Date()) {
  const time=new Date(now).getTime();
  if(!Number.isFinite(time))throw new Error('날짜가 올바르지 않습니다.');
  // Include the unelapsed part of today, through Dec 1 00:00 KST (exclusive).
- const begin=Math.max(START,Math.min(END,time));
+ const begin=Math.max(START,Math.min(SEASON_END,time));
  const months=[{month:'2026-10',days:Math.max(0,(NOV-Math.min(NOV,begin))/DAY)},
- {month:'2026-11',days:Math.max(0,(END-Math.max(NOV,begin))/DAY)}];
- return {remainingDays:months.reduce((s,m)=>s+m.days,0),months,ended:time>=END};
+ {month:'2026-11',days:Math.max(0,(SEASON_END-Math.max(NOV,begin))/DAY)}];
+ return {remainingDays:months.reduce((s,m)=>s+m.days,0),months,ended:time>=SEASON_END};
 }
 /** Preserve the existing daily donor decay, with a proportional final partial day. */
 export function dampedDays(days){

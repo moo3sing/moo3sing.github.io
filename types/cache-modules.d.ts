@@ -96,6 +96,10 @@ declare module '*live-target.js?v=20261113-time' {
  export const dampedDays: typeof import('../assets/live-target.js').dampedDays;
  export const liveTargets: typeof import('../assets/live-target.js').liveTargets;
 }
+
+declare module '*live-target.js?v=20261201-wrap-up' {
+ export const SEASON_END: typeof import('../assets/live-target.js').SEASON_END;
+}
 declare module '*dynamic-target.js?v=20261113-time' {
  export const dynamicTargets: typeof import('../assets/dynamic-target.js').dynamicTargets;
 }
