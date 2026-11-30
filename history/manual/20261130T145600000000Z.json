@@ -1,0 +1,522 @@
+{
+  "matched": 97,
+  "competitors": 96,
+  "retained": 3,
+  "outside": 103,
+  "sourceCorrections": [],
+  "changes": [
+    {
+      "soopId": "phonics1",
+      "metric": "balloonCount",
+      "previous": 6744457,
+      "current": 6744662
+    },
+    {
+      "soopId": "rrvv17",
+      "metric": "balloonCount",
+      "previous": 8151728,
+      "current": 8151729
+    },
+    {
+      "soopId": "y1026",
+      "metric": "cumulativeUsers",
+      "previous": 44669157,
+      "current": 44717364
+    },
+    {
+      "soopId": "y1026",
+      "metric": "balloonCount",
+      "previous": 140935543,
+      "current": 140946498
+    },
+    {
+      "soopId": "galsa",
+      "metric": "cumulativeUsers",
+      "previous": 43102020,
+      "current": 43244544
+    },
+    {
+      "soopId": "galsa",
+      "metric": "balloonCount",
+      "previous": 4139935,
+      "current": 4142299
+    },
+    {
+      "soopId": "joey1114",
+      "metric": "cumulativeUsers",
+      "previous": 34287366,
+      "current": 34288705
+    },
+    {
+      "soopId": "joey1114",
+      "metric": "balloonCount",
+      "previous": 3411348,
+      "current": 3412834
+    },
+    {
+      "soopId": "jrdart",
+      "metric": "cumulativeUsers",
+      "previous": 30942941,
+      "current": 30951414
+    },
+    {
+      "soopId": "jrdart",
+      "metric": "balloonCount",
+      "previous": 6685507,
+      "current": 6685533
+    },
+    {
+      "soopId": "superbsw123",
+      "metric": "balloonCount",
+      "previous": 59351593,
+      "current": 59351643
+    },
+    {
+      "soopId": "tjrdbs999",
+      "metric": "cumulativeUsers",
+      "previous": 29844770,
+      "current": 29904521
+    },
+    {
+      "soopId": "tjrdbs999",
+      "metric": "balloonCount",
+      "previous": 5413643,
+      "current": 5461059
+    },
+    {
+      "soopId": "iamquaddurup",
+      "metric": "cumulativeUsers",
+      "previous": 24059966,
+      "current": 24108925
+    },
+    {
+      "soopId": "iamquaddurup",
+      "metric": "balloonCount",
+      "previous": 4755937,
+      "current": 4759794
+    },
+    {
+      "soopId": "cnsgkcnehd74",
+      "metric": "cumulativeUsers",
+      "previous": 21101293,
+      "current": 21135149
+    },
+    {
+      "soopId": "cnsgkcnehd74",
+      "metric": "balloonCount",
+      "previous": 5130370,
+      "current": 5134683
+    },
+    {
+      "soopId": "vlfvlf789",
+      "metric": "cumulativeUsers",
+      "previous": 22727221,
+      "current": 22735493
+    },
+    {
+      "soopId": "vlfvlf789",
+      "metric": "balloonCount",
+      "previous": 6258612,
+      "current": 6258994
+    },
+    {
+      "soopId": "rkdakstlr911",
+      "metric": "balloonCount",
+      "previous": 3590945,
+      "current": 3591035
+    },
+    {
+      "soopId": "arinbbidol",
+      "metric": "cumulativeUsers",
+      "previous": 17505391,
+      "current": 17541352
+    },
+    {
+      "soopId": "arinbbidol",
+      "metric": "balloonCount",
+      "previous": 12833011,
+      "current": 12863549
+    },
+    {
+      "soopId": "roket0829",
+      "metric": "cumulativeUsers",
+      "previous": 19804932,
+      "current": 19811850
+    },
+    {
+      "soopId": "roket0829",
+      "metric": "balloonCount",
+      "previous": 142376324,
+      "current": 142599650
+    },
+    {
+      "soopId": "ch1716",
+      "metric": "cumulativeUsers",
+      "previous": 19732540,
+      "current": 19742726
+    },
+    {
+      "soopId": "ch1716",
+      "metric": "balloonCount",
+      "previous": 44258181,
+      "current": 44281829
+    },
+    {
+      "soopId": "1004suna",
+      "metric": "balloonCount",
+      "previous": 3489096,
+      "current": 3489106
+    },
+    {
+      "soopId": "qn308dud",
+      "metric": "cumulativeUsers",
+      "previous": 18793533,
+      "current": 18835471
+    },
+    {
+      "soopId": "qn308dud",
+      "metric": "balloonCount",
+      "previous": 4426611,
+      "current": 4430692
+    },
+    {
+      "soopId": "dlsn9911",
+      "metric": "cumulativeUsers",
+      "previous": 17140960,
+      "current": 17165585
+    },
+    {
+      "soopId": "dlsn9911",
+      "metric": "balloonCount",
+      "previous": 5428488,
+      "current": 5434321
+    },
+    {
+      "soopId": "rlatldgus",
+      "metric": "cumulativeUsers",
+      "previous": 14408824,
+      "current": 14427323
+    },
+    {
+      "soopId": "rlatldgus",
+      "metric": "balloonCount",
+      "previous": 2239902,
+      "current": 2241357
+    },
+    {
+      "soopId": "kimdoenmo",
+      "metric": "cumulativeUsers",
+      "previous": 13711368,
+      "current": 13717039
+    },
+    {
+      "soopId": "kimdoenmo",
+      "metric": "balloonCount",
+      "previous": 1000106,
+      "current": 1000242
+    },
+    {
+      "soopId": "ioioiobb",
+      "metric": "cumulativeUsers",
+      "previous": 13920433,
+      "current": 13952834
+    },
+    {
+      "soopId": "ioioiobb",
+      "metric": "balloonCount",
+      "previous": 1400241,
+      "current": 1401245
+    },
+    {
+      "soopId": "since821",
+      "metric": "cumulativeUsers",
+      "previous": 10400853,
+      "current": 10409467
+    },
+    {
+      "soopId": "since821",
+      "metric": "balloonCount",
+      "previous": 39892,
+      "current": 39893
+    },
+    {
+      "soopId": "mygomiee",
+      "metric": "cumulativeUsers",
+      "previous": 10350865,
+      "current": 10351722
+    },
+    {
+      "soopId": "mygomiee",
+      "metric": "balloonCount",
+      "previous": 2178850,
+      "current": 2178982
+    },
+    {
+      "soopId": "vf3366",
+      "metric": "cumulativeUsers",
+      "previous": 15944145,
+      "current": 15969547
+    },
+    {
+      "soopId": "dnwnwjdqhr53",
+      "metric": "cumulativeUsers",
+      "previous": 10686611,
+      "current": 10699953
+    },
+    {
+      "soopId": "dnwnwjdqhr53",
+      "metric": "balloonCount",
+      "previous": 3035915,
+      "current": 3037056
+    },
+    {
+      "soopId": "nmangoquince",
+      "metric": "cumulativeUsers",
+      "previous": 8846703,
+      "current": 8868413
+    },
+    {
+      "soopId": "nmangoquince",
+      "metric": "balloonCount",
+      "previous": 5592423,
+      "current": 5592765
+    },
+    {
+      "soopId": "he0901",
+      "metric": "cumulativeUsers",
+      "previous": 9652967,
+      "current": 9689904
+    },
+    {
+      "soopId": "he0901",
+      "metric": "balloonCount",
+      "previous": 1674511,
+      "current": 1675327
+    },
+    {
+      "soopId": "janjju",
+      "metric": "cumulativeUsers",
+      "previous": 8383518,
+      "current": 8388147
+    },
+    {
+      "soopId": "janjju",
+      "metric": "balloonCount",
+      "previous": 67129905,
+      "current": 67390684
+    },
+    {
+      "soopId": "gofl2237",
+      "metric": "cumulativeUsers",
+      "previous": 10623326,
+      "current": 10645706
+    },
+    {
+      "soopId": "gofl2237",
+      "metric": "balloonCount",
+      "previous": 3902300,
+      "current": 3903114
+    },
+    {
+      "soopId": "jaeparkk",
+      "metric": "cumulativeUsers",
+      "previous": 9377576,
+      "current": 9395348
+    },
+    {
+      "soopId": "jaeparkk",
+      "metric": "balloonCount",
+      "previous": 2059408,
+      "current": 2062275
+    },
+    {
+      "soopId": "120510",
+      "metric": "cumulativeUsers",
+      "previous": 10943858,
+      "current": 10968708
+    },
+    {
+      "soopId": "120510",
+      "metric": "balloonCount",
+      "previous": 5850387,
+      "current": 5853574
+    },
+    {
+      "soopId": "larothy",
+      "metric": "cumulativeUsers",
+      "previous": 8427112,
+      "current": 8434270
+    },
+    {
+      "soopId": "larothy",
+      "metric": "balloonCount",
+      "previous": 1259450,
+      "current": 1259520
+    },
+    {
+      "soopId": "gjstn7637",
+      "metric": "cumulativeUsers",
+      "previous": 12159049,
+      "current": 12161467
+    },
+    {
+      "soopId": "gjstn7637",
+      "metric": "balloonCount",
+      "previous": 1826519,
+      "current": 1826838
+    },
+    {
+      "soopId": "dobby1031",
+      "metric": "cumulativeUsers",
+      "previous": 8033158,
+      "current": 8036058
+    },
+    {
+      "soopId": "dobby1031",
+      "metric": "balloonCount",
+      "previous": 1929324,
+      "current": 1929495
+    },
+    {
+      "soopId": "dkfksl00",
+      "metric": "cumulativeUsers",
+      "previous": 6937239,
+      "current": 6939786
+    },
+    {
+      "soopId": "singgyul",
+      "metric": "cumulativeUsers",
+      "previous": 9842373,
+      "current": 9850939
+    },
+    {
+      "soopId": "singgyul",
+      "metric": "balloonCount",
+      "previous": 7081750,
+      "current": 7081792
+    },
+    {
+      "soopId": "chaenna02",
+      "metric": "cumulativeUsers",
+      "previous": 7754427,
+      "current": 7784409
+    },
+    {
+      "soopId": "chaenna02",
+      "metric": "balloonCount",
+      "previous": 3735899,
+      "current": 3736285
+    }
+  ],
+  "target": {
+    "streamerId": "singgyul",
+    "observedAt": "2026-11-30T23:56:00+09:00",
+    "appliedAt": "2026-11-30T14:58:27.578862+00:00",
+    "automaticBase": {
+      "cumulativeUsers": 6625621,
+      "donorCount": 4691,
+      "balloonCount": 4328532
+    },
+    "metrics": {
+      "viewer": 9850939,
+      "donor": 4817,
+      "balloon": 7081792
+    },
+    "source": "user_pasted_trackify_table",
+    "reason": "suspected_viewbot_traffic",
+    "rawViewer": 9920939,
+    "adjustedViewer": 9850939,
+    "adjustment": -70000,
+    "viewerAdjustments": [
+      {
+        "date": "2026-10-17",
+        "delta": -20000,
+        "reason": "suspected_viewbot_traffic",
+        "eventId": "2026-10-17-existing",
+        "appliedDelta": -20000
+      },
+      {
+        "date": "2026-10-18",
+        "delta": -20000,
+        "reason": "suspected_viewbot_traffic",
+        "eventId": "2026-10-18-dawn-existing",
+        "appliedDelta": -20000
+      },
+      {
+        "eventId": "2026-10-18-evening-new",
+        "date": "2026-10-18",
+        "timeBand": "evening",
+        "delta": -20000,
+        "reason": "suspected_viewbot_traffic",
+        "includedIn2311Snapshot": "user_confirmed",
+        "appliedDelta": -20000
+      },
+      {
+        "eventId": "2026-10-19-user-requested-10000",
+        "date": "2026-10-19",
+        "delta": -10000,
+        "reason": "suspected_viewbot_traffic",
+        "amountIsApproximate": true,
+        "source": "user_request",
+        "includedInSourceAsOf": "2026-10-19T23:22:00+09:00",
+        "appliedDelta": -10000
+      }
+    ],
+    "rawMetrics": {
+      "viewer": 9920939,
+      "donor": 4817,
+      "balloon": 7081792
+    },
+    "adjustedMetrics": {
+      "viewer": 9850939,
+      "donor": 4817,
+      "balloon": 7081792
+    },
+    "sourceCorrectionReview": {
+      "status": "user_confirmed_no_source_correction",
+      "previousRawViewer": 7311517,
+      "currentRawViewer": 7422588,
+      "rawDelta": 111071,
+      "confirmedKstDate": "2026-10-18",
+      "reason": "User confirmed no source correction and revised both dates to -20000; today's daily viewer reference is 84818, with possible source update delay.",
+      "dailyViewerReference": 84818
+    },
+    "sourceObservation": {
+      "date": "2026-11-30",
+      "precision": "minute",
+      "observedAt": "2026-11-30T23:56:00+09:00",
+      "exactSourceTimestampProvided": false,
+      "observationTimestampRole": "operator_current_time_at_user_request",
+      "receivedAt": "2026-11-30T23:56:00+09:00",
+      "statement": "The user requested the current KST time. The attachment has no original source timestamp."
+    }
+  },
+  "projected": 9851055,
+  "projectedRank": 61,
+  "models": {
+    "rank": 0,
+    "ratio": 0,
+    "minmax": 0
+  },
+  "safeTarget": 0,
+  "observedAt": "2026-11-30T23:56:00+09:00",
+  "sourceMode": "annual_batch",
+  "rawViewer": 9920939,
+  "adjustedViewer": 9850939,
+  "viewerAdjustment": -70000,
+  "predictedRank": 61,
+  "dryRun": false,
+  "published": false,
+  "snapshotHash": "06d7f90ac85d362dd82c92ddeb61b73eaa60185d20a0ef9f7cf8a2363459d725",
+  "source": "operator_github_workflow",
+  "rawAndAdjustedPreserved": true,
+  "sourceObservation": {
+    "date": "2026-11-30",
+    "precision": "minute",
+    "observedAt": "2026-11-30T23:56:00+09:00",
+    "exactSourceTimestampProvided": false,
+    "observationTimestampRole": "operator_current_time_at_user_request",
+    "receivedAt": "2026-11-30T23:56:00+09:00",
+    "statement": "The user requested the current KST time. The attachment has no original source timestamp."
+  }
+}

@@ -8,23 +8,36 @@ const kstTime = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', month: 'long', day: 'numeric',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
-const stylesheet = '/assets/season-wrap-up.css?v=20261201';
+const stylesheet = '/assets/season-wrap-up.css?v=20261201-fireworks';
 
 function celebrate(container) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#f3b043', '#f78465', '#f8cf73', '#629873', '#d37bb8'];
-  container.replaceChildren(...Array.from({length: 36}, (_, index) => {
-    const piece = document.createElement('i');
-    const side = index % 2 ? -1 : 1;
-    piece.style.setProperty('--origin', side < 0 ? '26%' : '74%');
-    piece.style.setProperty('--travel', `${side * (26 + Math.random() * 145)}px`);
-    piece.style.setProperty('--rise', `${-28 - Math.random() * 92}px`);
-    piece.style.setProperty('--spin', `${side * (90 + Math.random() * 430)}deg`);
-    piece.style.setProperty('--delay', `${Math.floor(Math.random() * 190)}ms`);
-    piece.style.setProperty('--color', colors[index % colors.length]);
-    return piece;
+  const bursts = [
+    {x: '15%', y: '37%', color: '#eda92d', delay: 0, radius: 62},
+    {x: '85%', y: '31%', color: '#f36f68', delay: 180, radius: 64},
+    {x: '23%', y: '64%', color: '#4caa81', delay: 670, radius: 44},
+    {x: '78%', y: '63%', color: '#db7bb8', delay: 820, radius: 47},
+  ];
+  container.replaceChildren(...bursts.map(({x, y, color, delay, radius}) => {
+    const burst = document.createElement('div');
+    burst.className = 'season-firework';
+    burst.style.setProperty('--x', x);
+    burst.style.setProperty('--y', y);
+    burst.style.setProperty('--color', color);
+    burst.style.setProperty('--delay', `${delay}ms`);
+    burst.append(...Array.from({length: 16}, (_, index) => {
+      const spark = document.createElement('i');
+      const degrees = index * 360 / 16;
+      const angle = degrees * Math.PI / 180;
+      const distance = radius * (index % 2 ? .7 : 1);
+      spark.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+      spark.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+      spark.style.setProperty('--angle', `${degrees}deg`);
+      return spark;
+    }));
+    return burst;
   }));
-  setTimeout(() => container.replaceChildren(), 1600);
+  setTimeout(() => container.replaceChildren(), 2300);
 }
 
 export function setupSeasonWrapUp(onEnd) {
@@ -41,10 +54,10 @@ export function setupSeasonWrapUp(onEnd) {
   dialog.setAttribute('aria-labelledby', 'season-title');
   dialog.innerHTML = `
     <div class="season-hero">
-      <div class="season-confetti" aria-hidden="true"></div>
+      <div class="season-fireworks" aria-hidden="true"></div>
       <p class="season-kicker">2026 띵귤 TOP 70</p>
       <h2 id="season-title" tabindex="-1" autofocus>고생하셨습니다!</h2>
-      <p>두 달 동안 띵귤과 함께해 주셔서 감사합니다.</p>
+      <p>두 달 동안 정말 고생 많았습니다</p>
     </div>
     <section class="season-rank-section" aria-labelledby="season-rank-title">
       <h3 id="season-rank-title">마무리 예상 순위</h3>
@@ -107,7 +120,7 @@ export function setupSeasonWrapUp(onEnd) {
   function show(animate = false) {
     if (dialog.open) return;
     dialog.showModal();
-    if (animate) celebrate(dialog.querySelector('.season-confetti'));
+    if (animate) celebrate(dialog.querySelector('.season-fireworks'));
     loadArchive();
   }
 

@@ -112,25 +112,55 @@ html:has(#season-wrap-up[open]) { overflow: hidden; }
 .season-actions a { color: var(--accent); font-weight: 700; }
 .season-actions button { padding: 7px 16px; border-radius: 999px; }
 
-.season-confetti { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.season-confetti i {
+.season-fireworks { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.season-firework { position: absolute; top: var(--y); left: var(--x); color: var(--color); }
+.season-firework::before, .season-firework::after, .season-firework i {
   position: absolute;
-  top: 69%;
-  left: var(--origin);
-  width: 6px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--color);
+  top: 0;
+  left: 0;
   opacity: 0;
-  animation: season-burst 1.35s var(--delay) ease-out both;
 }
-.season-confetti i:nth-child(3n) { width: 6px; height: 6px; border-radius: 50%; }
+.season-firework::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  border-radius: 99px;
+  background: linear-gradient(currentColor, transparent);
+  animation: season-launch .36s var(--delay) ease-out both;
+}
+.season-firework::after {
+  content: '';
+  width: 52px;
+  height: 52px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 14px currentColor;
+  animation: season-flash .65s calc(var(--delay) + 360ms) ease-out both;
+}
+.season-firework i {
+  width: 10px;
+  height: 3px;
+  border-radius: 99px;
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+  animation: season-spark 1.05s calc(var(--delay) + 360ms) ease-out both;
+}
+.season-firework i:nth-child(even) { width: 5px; }
 
-@keyframes season-burst {
-  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
-  15% { opacity: .95; }
-  48% { transform: translate(var(--travel), var(--rise)) rotate(var(--spin)); opacity: 1; }
-  100% { transform: translate(calc(var(--travel) * 1.18), 70px) rotate(calc(var(--spin) * 1.7)); opacity: 0; }
+@keyframes season-launch {
+  from { transform: translate(-50%, 93px); opacity: 0; }
+  32% { opacity: 1; }
+  86% { opacity: .9; }
+  to { transform: translate(-50%, 0); opacity: 0; }
+}
+@keyframes season-flash {
+  from { transform: translate(-50%, -50%) scale(.05); opacity: .85; }
+  to { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+@keyframes season-spark {
+  from { transform: translate(-50%, -50%) rotate(var(--angle)) scale(.25); opacity: 1; }
+  54% { transform: translate(var(--dx), var(--dy)) rotate(var(--angle)); opacity: .95; }
+  to { transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) * 1.1 + 18px)) rotate(var(--angle)) scale(.25); opacity: 0; }
 }
 
 @media (max-width: 360px) {
@@ -140,5 +170,5 @@ html:has(#season-wrap-up[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .season-confetti { display: none; }
+  .season-fireworks { display: none; }
 }

@@ -5,7 +5,7 @@ import {updateTrends} from './trend-ui.js?v=20261112-partial';
 import {viewerOnlyReference} from './viewer-reference.js?v=20261112-seven';
 import {MODELS} from './ranking.js';
 import {rankingView,latestObservation} from './ranking-view.js?v=20261113-time';
-import {setupSeasonWrapUp} from './season-wrap-up.js';
+import {setupSeasonWrapUp} from './season-wrap-up.js?v=20261201-fireworks';
 let snapshot;
 let seasonEnded=false,requestNumber=0;
 const wrapUp=setupSeasonWrapUp(()=>{

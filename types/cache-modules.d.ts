@@ -100,6 +100,10 @@ declare module '*live-target.js?v=20261113-time' {
 declare module '*live-target.js?v=20261201-wrap-up' {
  export const SEASON_END: typeof import('../assets/live-target.js').SEASON_END;
 }
+
+declare module '*season-wrap-up.js?v=20261201-fireworks' {
+ export const setupSeasonWrapUp: typeof import('../assets/season-wrap-up.js').setupSeasonWrapUp;
+}
 declare module '*dynamic-target.js?v=20261113-time' {
  export const dynamicTargets: typeof import('../assets/dynamic-target.js').dynamicTargets;
 }

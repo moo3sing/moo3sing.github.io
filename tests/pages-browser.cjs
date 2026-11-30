@@ -29,7 +29,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     const page = await context.newPage();
     await page.clock.install({time:new Date(SEASON_END-2000)});
     await page.clock.pauseAt(new Date(SEASON_END-1000));
-    await page.goto(base + '/?v=20261201');
+    await page.goto(base + '/?v=20261201-fireworks');
     await page.waitForSelector('#content:visible');
     await page.clock.runFor(999);
     assert.equal(await page.locator('#season-wrap-up').isVisible(),false);
@@ -39,7 +39,9 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     const popup = page.getByRole('dialog',{name:'고생하셨습니다!'});
     await popup.waitFor();
     await page.locator('#season-stats:visible').waitFor();
-    assert.equal(await popup.locator('.season-confetti i').count(),36);
+    assert.equal(await popup.locator('.season-hero h2 + p').innerText(),'두 달 동안 정말 고생 많았습니다');
+    assert.equal(await popup.locator('.season-firework').count(),4);
+    assert.equal(await popup.locator('.season-firework i').count(),64);
     const summary = await (await context.request.get(base + '/assets/data/season-summary.json')).json();
     assert.equal(await popup.locator('#season-observations').innerText(),summary.observationCount+'회');
     assert.equal(await popup.locator('#season-days').innerText(),summary.observedDays+'일');
@@ -72,15 +74,15 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     await cached.route(base + '/',async route=>{
       const response=await route.fetch();
       const html=(await response.text())
-        .replace('<link rel="stylesheet" href="/assets/season-wrap-up.css?v=20261201">','')
-        .replace('simulation-ui.js?v=20261201-wrap-up','simulation-ui.js?v=20261122-ranks');
+        .replace('<link rel="stylesheet" href="/assets/season-wrap-up.css?v=20261201-fireworks">','')
+        .replace('simulation-ui.js?v=20261201-fireworks','simulation-ui.js?v=20261122-ranks');
       await route.fulfill({response,body:html});
     });
     await cached.goto(base + '/');
     await cached.getByRole('dialog',{name:'고생하셨습니다!'}).waitFor();
     await cached.locator('#season-stats:visible').waitFor();
     assert.equal(await cached.locator('link[href*="season-wrap-up.css"]').count(),1);
-    assert.equal(await cached.locator('.season-confetti i').count(),0);
+    assert.equal(await cached.locator('.season-firework').count(),0);
   } finally {await context.close();}
 }
 
