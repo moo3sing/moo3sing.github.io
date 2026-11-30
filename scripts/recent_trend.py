@@ -13,8 +13,8 @@ def compact(snapshot):
         return None
     manual = {} if automatic else snapshot.get('manualOverride', {})
     source = snapshot.get('manualBatchOverride', {}).get('sourceObservation') or manual.get('sourceObservation', {})
-    # A receipt date is not an exact source observation; do not invent intraday rates.
-    if not automatic and source.get('precision') == 'day':
+    # A receipt date or an assigned cutoff does not establish the original measurement time.
+    if not automatic and source.get('precision') in ('day', 'cutoff'):
         return None
     extras = {r['soopId']: r for r in snapshot.get('viewerAdjustmentMetadata', [])}
     rows = []

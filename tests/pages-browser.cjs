@@ -29,7 +29,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     const page = await context.newPage();
     await page.clock.install({time:new Date(SEASON_END-2000)});
     await page.clock.pauseAt(new Date(SEASON_END-1000));
-    await page.goto(base + '/?v=20261201-fireworks');
+    await page.goto(base + '/?v=20261201-final');
     await page.waitForSelector('#content:visible');
     await page.clock.runFor(999);
     assert.equal(await page.locator('#season-wrap-up').isVisible(),false);
@@ -47,7 +47,15 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     assert.equal(await popup.locator('#season-days').innerText(),summary.observedDays+'일');
     const change = summary.lastUsers - summary.firstUsers;
     assert.equal(await popup.locator('#season-growth').innerText(),`${change>0?'+':''}${change.toLocaleString('ko-KR')}명`);
-    assert.match(await popup.locator('#season-archive-period').innerText(),/첫 관측 9월 30일 · 마지막 관측 11월 30일/);
+    const formatDay = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric'});
+    assert.equal(await popup.locator('#season-archive-period').innerText(),
+      `첫 관측 ${formatDay.format(new Date(summary.firstAt))} · 마지막 관측 ${formatDay.format(new Date(summary.lastAt))}`);
+    if (snapshot.finalObservationAt === snapshot.updatedAt) {
+      assert.equal(summary.lastAt,snapshot.finalObservationAt);
+      assert.equal(summary.lastUsers,snapshot.manualOverride.adjustedViewer);
+      assert.match(await popup.locator('#season-rank-source').innerText(),/12월 1일 00:00 KST/);
+      assert.equal(await page.locator('#goal-updated-at').textContent(),'12월 1일 00:00 KST');
+    }
     for (const [index,model] of ['rank','ratio','minmax','log'].entries()) {
       const row = rankingView(snapshot,model,'actual',new Date(SEASON_END)).ranked.find(item=>item.soopId==='singgyul');
       assert.equal(await popup.locator('#season-ranks dd').nth(index).innerText(),rankLabel(row.rankRange,row.predictedRank)+'위');
@@ -75,7 +83,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
       const response=await route.fetch();
       const html=(await response.text())
         .replace('<link rel="stylesheet" href="/assets/season-wrap-up.css?v=20261201-fireworks">','')
-        .replace('simulation-ui.js?v=20261201-fireworks','simulation-ui.js?v=20261122-ranks');
+        .replace('simulation-ui.js?v=20261201-final','simulation-ui.js?v=20261122-ranks');
       await route.fulfill({response,body:html});
     });
     await cached.goto(base + '/');
@@ -98,7 +106,8 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     page.on('response',response => {if(response.status() >= 400)failed.push(response.url());});
     page.on('request',request => {if(request.url().includes('trackify.kr/api/'))externalAPI.push(request.url());});
     const sourceSnapshot = JSON.parse(fs.readFileSync('assets/data/ranking.json','utf8'));
-    const testTime = new Date(sourceSnapshot.updatedAt);
+    const {SEASON_END} = await import('../assets/live-target.js');
+    const testTime = new Date(Math.min(Date.parse(sourceSnapshot.updatedAt),SEASON_END-1));
     await page.clock.setFixedTime(testTime);
     assert.equal((await page.goto(base + '/')).status(),200);
     await page.waitForSelector('#content:visible');
@@ -132,7 +141,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     assert.match(await page.locator('#viewer-reference-note').innerText(),/경쟁자 최근 7일 추세 반영/);
     assert.match(await page.locator('#support-state').innerText(),/상·하위 경쟁자 추세 반영 · 전체 후보 100명/);
     assert.equal(await page.locator('#goal-updated-at').getAttribute('datetime'),sourceSnapshot.manualOverride?.observedAt||sourceSnapshot.updatedAt);
-    assert.match(await page.locator('#goal-updated-at').innerText(),/\d+월 \d+일 (오전|오후) \d+:\d{2} KST/);
+    assert.match(await page.locator('#goal-updated-at').innerText(),/\d+월 \d+일 (?:(?:오전|오후) )?\d+:\d{2} KST/);
     assert.equal(await page.locator('#models-title').innerText(),'모델별 목표 · 보수적');
     for(const model of conservativeModelGoals(scenarios)){
       assert.equal(await page.locator(`[data-model-result="${model.model}"] > strong`).textContent(),model.remaining.toLocaleString('ko-KR')+'명');
@@ -179,6 +188,9 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     assert.equal((await page.goto(base + '/ranking')).status(),200);
     await page.waitForSelector('#table-wrap:visible');
+    if (sourceSnapshot.finalObservationAt === sourceSnapshot.updatedAt) {
+      assert.equal(await page.locator('#updated-at').innerText(),'마감 관측 2026.12.01 00:00 KST');
+    }
     assert.equal(await page.locator('#target-model-select option').allTextContents().then(items=>items.join(', ')),'순위형, 백분위, 1위 대비, Min-Max, Log · 실험');
     async function checkTargetSummary(snapshot,model){
       for(const basis of ['actual','forecast']){
@@ -238,11 +250,11 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     await page.locator('[data-filter="all"]').click();
     const refreshed=structuredClone(sourceSnapshot);
     refreshed.streamers.find(row=>row.soopId==='singgyul').cumulativeUsers+=1000000;
-    await page.route('**/assets/data/ranking.json',route=>route.fulfill({json:refreshed}));
+    await page.route('**/assets/data/ranking.json*',route=>route.fulfill({json:refreshed}));
     await page.locator('#refresh').click();
     await page.waitForFunction(expected=>document.querySelector('tr[data-id="singgyul"] .users-cell')?.textContent.includes(expected.toLocaleString('ko-KR')),refreshed.streamers.find(row=>row.soopId==='singgyul').cumulativeUsers);
     await checkTargetSummary(refreshed,'log');
-    await page.unroute('**/assets/data/ranking.json');
+    await page.unroute('**/assets/data/ranking.json*');
     await page.locator('#refresh').click();
     await page.waitForFunction(expected=>document.querySelector('tr[data-id="singgyul"] .users-cell')?.textContent.includes(expected.toLocaleString('ko-KR')),sourceSnapshot.streamers.find(row=>row.soopId==='singgyul').cumulativeUsers);
     await checkTargetSummary(sourceSnapshot,'log');

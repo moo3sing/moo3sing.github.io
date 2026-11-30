@@ -140,7 +140,7 @@ async function load(){
   el('loading').hidden=!!snapshot;el('fetch-error').hidden=true;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   try{
-    const response=await fetch('/assets/data/ranking.json',{cache:'no-store',signal:controller.signal});
+    const response=await fetch('/assets/data/ranking.json?v=20261201-final',{cache:'no-store',signal:controller.signal});
     if(!response.ok)throw new Error('통계 파일 응답 오류');
     const next=await response.json();
     if(next.status==='unavailable'||!Array.isArray(next.streamers)||next.streamers.length!==100)throw new Error(next.message||'완전한 후보 100명의 통계가 아직 준비되지 않았습니다.');
@@ -152,7 +152,7 @@ async function load(){
     el('exclusion-list').innerHTML=(snapshot.exclusions||[]).map(x=>`<div><span><a href="https://www.trackify.kr/soop/${encodeURIComponent(x.soopId)}" target="_blank" rel="noreferrer">${escape(x.name)} ↗</a><small>${escape(x.soopId)} · ${escape(x.evidence||'수동 확인')}</small></span><span>${escape(reasons[x.reason]||x.reason)}</span></div>`).join('');
     recalculate();
     const manual=snapshot.collectionMode==='manual_partial',batch=manual?snapshot.manualBatchOverride:null;
-    const stale = snapshot.status==='stale'||Date.now()-updated.getTime()>24*60*60*1000;
+    const stale = snapshot.status==='stale'||(!snapshot.finalObservationAt&&Date.now()-updated.getTime()>24*60*60*1000);
     const notes=[];
     if(batch)notes.push(`누적 유저 ${batch.updatedViewerCandidates??batch.updatedCandidates}명·별풍선 ${batch.updatedBalloonCandidates??batch.updatedCandidates}명을 수동 갱신했습니다. 후원자 수는 마지막 확인값을 유지합니다.${batch.retainedCandidates?` 미갱신 ${batch.retainedCandidates}명(${(batch.retainedCandidateNames||[]).join(', ')||'상세 기준일 확인'})은 이전 값입니다.`:''}`);
     else if(manual)notes.push(`띵귤 자료는 수동 반영됐으며, 경쟁자 자료 기준은 ${formatDate(snapshot.competitorDataAsOf)}입니다.`);
@@ -160,8 +160,8 @@ async function load(){
     if(stale)notes.push('최근 관측 이후 24시간 이상 지났거나 자동 수집이 지연되어 마지막 확인값을 표시합니다.');
     el('data-status').hidden=!notes.length;
     el('data-status').textContent=notes.join(' ');
-    el('as-of').textContent=manual?'사용자 제공 자료 수동 반영':'공개 통계 수집 기준';
-    el('updated-at').textContent=(manual?'최근 수동 반영 ':'최근 갱신 ')+formatDate(updated.toISOString());
+    el('as-of').textContent=snapshot.finalObservationAt?'마감 관측 순위':manual?'사용자 제공 자료 수동 반영':'공개 통계 수집 기준';
+    el('updated-at').textContent=(snapshot.finalObservationAt?'마감 관측 ':manual?'최근 수동 반영 ':'최근 갱신 ')+formatDate(updated.toISOString());
     el('date-note').textContent=manual?'연간 누적 자료와 지표별 마지막 관측일을 사용합니다. 후원자 자료는 누적 유저·별풍선과 기준일이 다를 수 있습니다.':snapshot.dateNote;
     draw();
   }catch(error){

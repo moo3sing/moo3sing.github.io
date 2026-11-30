@@ -8,7 +8,7 @@ export function recentSevenDayPace(snapshot,row,key,fallback,observedAt){
   windowEnd:observedAt,boundaryEstimated:false,fallbackReason:reason});
  if(!Number.isFinite(end)||!Number.isFinite(asOf)||asOf-end>WINDOW||end>asOf)return fail('최근 7일 내 유효한 새 관측 없음');
  const precision=snapshot.manualBatchOverride?.sourceObservation?.precision||snapshot.manualOverride?.sourceObservation?.precision;
- if(snapshot.collectionMode!=='automatic'&&precision==='day'&&end===asOf)return fail('원본 집계 시각 미제공');
+ if(snapshot.collectionMode!=='automatic'&&end===asOf&&(precision==='day'||precision==='cutoff'))return fail('원본 집계 시각 미제공');
  const points=new Map();
  for(const point of snapshot.recentTrend?.observations||[]){
   const item=point.rows.find(value=>value.soopId===row.soopId);

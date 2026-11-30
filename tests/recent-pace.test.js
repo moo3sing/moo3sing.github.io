@@ -40,13 +40,16 @@ test('stale observations never shift their old seven-day window forward or creat
  assert.equal(recentSevenDayPace(s,{soopId:'a',cumulativeUsers:0},'cumulativeUsers',fallback,at(1)).paceSource,'previous-trend-fallback');
 });
 
-test('per-metric dates deduplicate unchanged donors; future records and day-only sources are excluded',()=>{
+test('per-metric dates deduplicate donors and skip assigned or unknown measurement times',()=>{
  const donorPoint=point(5,100,'a','donorCount');
  const s={updatedAt:at(12),recentTrend:{observations:[donorPoint,{...donorPoint,observedAt:at(10)},point(13,1e9,'a','donorCount')]}};
  const result=recentSevenDayPace(s,{soopId:'a',donorCount:100},'donorCount',fallback,at(5));
  assert.equal(result.forecastDailyPace,999);assert.equal(result.paceSource,'previous-trend-fallback');
- s.manualBatchOverride={sourceObservation:{precision:'day'}};
- assert.equal(recentSevenDayPace(s,{soopId:'a',cumulativeUsers:900},'cumulativeUsers',fallback,at(12)).paceSource,'previous-trend-fallback');
+ s.recentTrend.observations.push(point(5,200));
+ for(const precision of ['day','cutoff']){
+  s.manualBatchOverride={sourceObservation:{precision}};
+  assert.equal(recentSevenDayPace(s,{soopId:'a',cumulativeUsers:900},'cumulativeUsers',fallback,at(12)).paceSource,'previous-trend-fallback');
+ }
 });
 
 test('source decreases reset comparison and suspected-bot adjustments do not become growth',()=>{
@@ -76,7 +79,7 @@ test('main ranking, Log, solver and viewer forecast share the latest seven-day c
  const s=JSON.parse(readFileSync(new URL('../assets/data/ranking.json',import.meta.url),'utf8'));
  const before=JSON.stringify(s),now=new Date(s.updatedAt),projection=projectRollingCandidates(s,now),report=rollingTargets(s,now);
  assert.equal(report.mode,'recent_7d_average');
- assert.equal(report.safe,Math.max(...report.models.map(row=>row.remaining)));
+ assert.equal(report.safe,report.horizon.ended?null:Math.max(...report.models.map(row=>row.remaining)));
  for(const model of ['rank','ratio','minmax','log']){
   const ranking=rankingView(s,model,'forecast',now).ranked.find(row=>row.soopId==='singgyul');
   const result=[...report.models,...report.experimentalModels].find(row=>row.model===model);

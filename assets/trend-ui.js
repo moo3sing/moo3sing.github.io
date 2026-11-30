@@ -130,7 +130,7 @@ function render(){
   text('trend-rank-chart-readout',`${stamp(row.observedAt)}${row.precision==='day'?' 수신 기준':''} · 현재 ${row.currentRank}위 / 11월 말 예상 ${row.forecastRank}위`);
  });
  text('trend-rank-summary',`${view.series[0].forecastRank}위 → ${latest.forecastRank}위`);
- text('trend-history-note',`유저는 방송 지표 누적이며 서로 다른 신규 시청자 수가 아닙니다. 점은 자료가 들어온 때만 표시하며, 선은 관측 사이를 연결합니다. 부분 갱신의 미갱신 후보는 이전 누적값을 유지하며, 양쪽에 새 관측이 없는 구간의 일평균은 표시하지 않습니다. ${view.unknownTimes?`집계 시각 미제공 ${view.unknownTimes}회는 수신 시각으로 표시하고 해당 구간 일평균을 제외합니다. `:''}경계 명단은 다음 자료에서 달라질 수 있습니다.`);
+ text('trend-history-note',`유저는 방송 지표 누적이며 서로 다른 신규 시청자 수가 아닙니다. 점은 자료가 들어온 때만 표시하며, 선은 관측 사이를 연결합니다. 부분 갱신의 미갱신 후보는 이전 누적값을 유지하며, 양쪽에 새 관측이 없는 구간의 일평균은 표시하지 않습니다. ${view.unknownTimes?`집계 시각 미제공 ${view.unknownTimes}회는 수신 또는 지정 기준 시각에 표시하고 해당 구간 일평균을 제외합니다. `:''}경계 명단은 다음 자료에서 달라질 수 있습니다.`);
  const body=el('trend-table-body');body.replaceChildren();
  view.series.forEach(row=>{
   const tr=document.createElement('tr');

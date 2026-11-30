@@ -42,8 +42,12 @@ def season_summary(root):
             if point and start <= point[0] < end:
                 observations[point[0]] = point[1]
     point = viewer_observation(latest)
-    if point and start <= point[0] < end:
-        observations[point[0]] = point[1]
+    if point:
+        time, users = point
+        marked_final = latest.get('finalObservationAt')
+        at_cutoff = time == end and marked_final and datetime.fromisoformat(marked_final) == end
+        if start <= time < end or at_cutoff:
+            observations[time] = users
     if not observations:
         return None
     first, last = min(observations), max(observations)

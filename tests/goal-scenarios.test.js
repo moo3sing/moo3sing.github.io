@@ -5,9 +5,11 @@ import {goalScenarios,conservativeModelGoals} from '../assets/goal-scenarios.js'
 import {rollingTargets,projectRollingCandidates} from '../assets/rolling-target.js';
 import {viewerOnlyReference} from '../assets/viewer-reference.js';
 import {calculateRanking} from '../assets/ranking.js';
+import {SEASON_END} from '../assets/live-target.js';
 
 const snapshot=JSON.parse(readFileSync(new URL('../assets/data/ranking.json',import.meta.url),'utf8'));
-const now=new Date(snapshot.updatedAt),before=JSON.stringify(snapshot),result=goalScenarios(snapshot,now);
+const now=new Date(Math.min(Date.parse(snapshot.updatedAt),SEASON_END-1));
+const before=JSON.stringify(snapshot),result=goalScenarios(snapshot,now);
 const old={...snapshot,recentTrend:undefined};
 
 test('midnight recheck of unchanged actuals has no whole-day goal or rolling-pace jump',()=>{

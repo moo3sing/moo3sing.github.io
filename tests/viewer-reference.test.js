@@ -75,8 +75,14 @@ test('current production snapshot reuses competitor projections and never change
  const report=rollingTargets(snapshot,new Date(snapshot.updatedAt)),before=JSON.stringify({snapshot,report});
  const result=viewerOnlyReference(snapshot,report);
  assert.equal(result.candidateCount,snapshot.streamers.length);
- assert.equal(result.requiredFinal,snapshot.manualOverride.adjustedViewer+result.remaining);
- assert.equal(report.safe,Math.max(...report.models.map(row=>row.remaining)));
+ if(report.horizon.ended){
+  assert.equal(result.remaining,null);
+  assert.equal(result.requiredFinal,null);
+  assert.equal(report.safe,null);
+ }else{
+  assert.equal(result.requiredFinal,snapshot.manualOverride.adjustedViewer+result.remaining);
+  assert.equal(report.safe,Math.max(...report.models.map(row=>row.remaining)));
+ }
  assert.deepEqual(report.models,snapshot.targetResults.dynamic.models);
  assert.equal(JSON.stringify({snapshot,report}),before);
 });
