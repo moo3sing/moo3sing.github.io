@@ -11,8 +11,10 @@ const now=new Date(snapshot.updatedAt),before=JSON.stringify(snapshot),result=go
 const old={...snapshot,recentTrend:undefined};
 
 test('midnight recheck of unchanged actuals has no whole-day goal or rolling-pace jump',()=>{
+ // Use the archived Nov 12 observations for the Nov 12/13 boundary.
+ const midnightSnapshot=JSON.parse(readFileSync(new URL('../history/manual/before-20261112T152800000000Z.json',import.meta.url),'utf8'));
  const recheck=at=>{
-  const s=structuredClone(snapshot),previous=s.updatedAt;
+  const s=structuredClone(midnightSnapshot),previous=s.updatedAt;
   s.updatedAt=at;s.manualOverride.observedAt=at;s.recentTrend.asOf=at;
   for(const row of s.streamers)for(const key of ['cumulativeUsers','balloonCount']){
    if(row.metricObservedAt?.[key]===previous)row.metricObservedAt[key]=at;
