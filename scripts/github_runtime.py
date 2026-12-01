@@ -25,7 +25,7 @@ from scripts.trend_history import history_before_update
 from scripts.viewer_adjustments import adjust, raw_previous
 
 METRICS={'viewer':'cumulativeUsers','donor':'donorCount','balloon':'balloonCount'}
-PROTECTED=('simulationBaseline','supportBaseline','rollingForecast','forecast','exclusions','rankingExceptions')
+PROTECTED=('simulationBaseline','supportBaseline','rollingForecast','forecast','exclusions','rankingExceptions','activityExclusions')
 
 
 def read(path,default=None):

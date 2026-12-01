@@ -67,3 +67,23 @@ test('after the evaluation period the forecast uses the final observation',()=>{
   assert.equal(view.horizon.ended,true);
   assert.deepEqual(view.ranked.map(r=>r.cumulativeUsers),rankingView(data,'rank','actual',now).ranked.map(r=>r.cumulativeUsers));
 });
+
+test('activity exclusions are removed before normalizing every model',()=>{
+  const snapshot={...data,activityExclusions:[{soopId:'yuambo'},{soopId:'pookygamja'},{soopId:'kiss281004'}]};
+  const excluded=new Set(snapshot.activityExclusions.map(row=>row.soopId));
+  const eligible=data.streamers.filter(row=>!excluded.has(row.soopId));
+  const available=eligible.filter(row=>row.status!=='unavailable');
+  const original=JSON.stringify(snapshot);
+  const close='2026-12-01T00:00:00+09:00';
+  const report=rollingTargets(snapshot,close);
+  for(const model of ['rank','percentile','ratio','minmax','log']){
+    const current=rankingView(snapshot,model,'actual',close);
+    const forecast=rankingView(snapshot,model,'forecast',close);
+    assert.deepEqual(current.ranked,calculateRanking(available,model));
+    assert.deepEqual(current.ranked.map(row=>row.soopId),forecast.ranked.map(row=>row.soopId));
+    assert.equal(current.ranked.length+current.pending.length,97);
+  }
+  assert.equal(report.projectedRows.length,available.length);
+  assert.equal(report.pendingCount,eligible.length-available.length);
+  assert.equal(JSON.stringify(snapshot),original);
+});

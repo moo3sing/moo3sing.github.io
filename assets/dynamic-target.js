@@ -1,6 +1,7 @@
 import {calendarHorizon,liveTargets,dampedDays} from './live-target.js?v=20261113-time';
 import {fixedSupportScores,calculateForecastRanking,minimumAdditional,rankForAdditional} from './simulation.js';
 import {calculateRanking} from './ranking.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 import {SIMULATION_CONFIG,TARGET_MODEL_POLICY} from './simulation-config.js';
 import {top70Reservations,rankBounds,fixedSupportCandidates} from './ranking-exceptions.js?v=20261019-fixed';
 const DAY=86400000;
@@ -26,6 +27,7 @@ export function recentPace(history,current,key,baselinePace,asOf){
  return {daily:baselinePace*.3+robust*.7,source:'recent-14d-70%+september-30%',observedDays:days,rawDaily};
 }
 export function projectCandidates(snapshot,now=new Date()){
+ snapshot=eligibleRankingSnapshot(snapshot);
  const horizon=calendarHorizon(now);
  if(snapshot.simulationBaseline?.status!=='locked'||snapshot.supportBaseline?.status!=='locked')throw new Error('후원 추세 기준이 준비되지 않았습니다.');
  const originals=new Map(snapshot.simulationBaseline.rows.map(r=>[r.soopId,r]));
@@ -51,6 +53,7 @@ export function projectCandidates(snapshot,now=new Date()){
  return {horizon,rows:[...rows,...fixedSupportCandidates(snapshot,horizon,now)]};
 }
 export function dynamicTargets(snapshot,now=new Date(),options={}){
+ snapshot=eligibleRankingSnapshot(snapshot);
  const config={...SIMULATION_CONFIG,...options};
  const reserved=top70Reservations(snapshot,config.cutoffRank),reservedCount=reserved.length;
  if(reserved.some(r=>r.soopId===config.targetId))throw new Error('목표 후보는 순위 예약으로 계산할 수 없습니다.');

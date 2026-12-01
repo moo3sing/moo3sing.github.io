@@ -29,7 +29,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     const page = await context.newPage();
     await page.clock.install({time:new Date(SEASON_END-2000)});
     await page.clock.pauseAt(new Date(SEASON_END-1000));
-    await page.goto(base + '/?v=20261201-final');
+    await page.goto(base + '/?v=20261201-eligibility');
     await page.waitForSelector('#content:visible');
     await page.clock.runFor(999);
     assert.equal(await page.locator('#season-wrap-up').isVisible(),false);
@@ -83,7 +83,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
       const response=await route.fetch();
       const html=(await response.text())
         .replace('<link rel="stylesheet" href="/assets/season-wrap-up.css?v=20261201-fireworks">','')
-        .replace('simulation-ui.js?v=20261201-final','simulation-ui.js?v=20261122-ranks');
+        .replace('simulation-ui.js?v=20261201-eligibility','simulation-ui.js?v=20261122-ranks');
       await route.fulfill({response,body:html});
     });
     await cached.goto(base + '/');
@@ -106,6 +106,8 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     page.on('response',response => {if(response.status() >= 400)failed.push(response.url());});
     page.on('request',request => {if(request.url().includes('trackify.kr/api/'))externalAPI.push(request.url());});
     const sourceSnapshot = JSON.parse(fs.readFileSync('assets/data/ranking.json','utf8'));
+    const excluded = sourceSnapshot.activityExclusions || [];
+    const candidateCount = sourceSnapshot.streamers.length - excluded.length;
     const {SEASON_END} = await import('../assets/live-target.js');
     const testTime = new Date(Math.min(Date.parse(sourceSnapshot.updatedAt),SEASON_END-1));
     await page.clock.setFixedTime(testTime);
@@ -139,7 +141,7 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
     const viewerReference = viewerOnlyReference(sourceSnapshot,expectedTargets);
     assert.equal(await page.locator('#viewer-reference-value').innerText(),viewerReference.remaining.toLocaleString('ko-KR')+'명');
     assert.match(await page.locator('#viewer-reference-note').innerText(),/경쟁자 최근 7일 추세 반영/);
-    assert.match(await page.locator('#support-state').innerText(),/상·하위 경쟁자 추세 반영 · 전체 후보 100명/);
+    assert.match(await page.locator('#support-state').innerText(),new RegExp(`상·하위 경쟁자 추세 반영 · 전체 후보 ${candidateCount}명`));
     assert.equal(await page.locator('#goal-updated-at').getAttribute('datetime'),sourceSnapshot.manualOverride?.observedAt||sourceSnapshot.updatedAt);
     assert.match(await page.locator('#goal-updated-at').innerText(),/\d+월 \d+일 (?:(?:오전|오후) )?\d+:\d{2} KST/);
     assert.equal(await page.locator('#models-title').innerText(),'모델별 목표 · 보수적');
@@ -198,10 +200,15 @@ async function checkSeasonWrapUp(browser, base, snapshot) {
         assert.equal(await page.locator(`#target-${basis}-rank`).innerText(),rankLabel(target.rankRange,target.predictedRank)+'위');
       }
     }
-    assert.equal(await page.locator('#ranking-rows > tr[data-id]').count(),100);
+    assert.equal(await page.locator('#candidate-count').innerText(),String(candidateCount));
+    for (const entry of excluded) {
+      assert.equal(await page.locator(`tr[data-id="${entry.soopId}"]`).count(),0);
+      assert.match(await page.locator('#data-status').innerText(),new RegExp(entry.name));
+    }
+    assert.equal(await page.locator('#ranking-rows > tr[data-id]').count(),candidateCount);
     for(const model of ['rank','percentile','ratio','minmax','log']) {
       await page.locator(`[data-model="${model}"]`).click();
-      assert.equal(await page.locator('#ranking-rows > tr[data-id]').count(),100);
+      assert.equal(await page.locator('#ranking-rows > tr[data-id]').count(),candidateCount);
       assert.match(await page.locator('#cutoff-name').innerText(),/\S/);
       await checkTargetSummary(sourceSnapshot,model);
       assert.equal(await page.locator('#target-model-select').inputValue(),model);

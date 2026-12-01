@@ -1,4 +1,5 @@
 import {MODELS} from './ranking.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 import {rankLabel,reservationBoundary as getBoundary} from './ranking-exceptions.js?v=20261019-fixed';
 import {rankingView, metricObservation, latestObservation} from './ranking-view.js?v=20261113-time';
 /** @template {HTMLElement} T @param {string} id @returns {T} */
@@ -10,9 +11,10 @@ const formatDate=value=>Number.isFinite(Date.parse(value))?new Intl.DateTimeForm
 let snapshot = null, ranked = [], pending = [], reserved = [], fixedSupport = [], model = 'rank', basis = 'forecast', filter = 'all', selectedId = null, view = null, loading = false;
 function recalculate(){
   const calculationTime=new Date();
-  view=rankingView(snapshot,model,basis,calculationTime);ranked=view.ranked;pending=view.pending;reserved=view.reserved;fixedSupport=view.fixedSupport;
-  const actualView=basis==='actual'?view:rankingView(snapshot,model,'actual',calculationTime);
-  const forecastView=basis==='forecast'?view:rankingView(snapshot,model,'forecast',calculationTime);
+  const eligible=eligibleRankingSnapshot(snapshot);
+  view=rankingView(eligible,model,basis,calculationTime);ranked=view.ranked;pending=view.pending;reserved=view.reserved;fixedSupport=view.fixedSupport;
+  const actualView=basis==='actual'?view:rankingView(eligible,model,'actual',calculationTime);
+  const forecastView=basis==='forecast'?view:rankingView(eligible,model,'forecast',calculationTime);
   el('target-summary').hidden=false;
   el('target-summary-model').textContent=MODELS[model].label+(model==='log'?' · 실험':'');
   /** @type {HTMLSelectElement} */ (el('target-model-select')).value=model;
@@ -52,7 +54,7 @@ function draw() {
   el('cutoff-name').textContent = boundary?.cutoff.name || '—';
   el('cutoff-score').textContent = boundary ? decimal(boundary.cutoff.score) : '—';
   el('cutoff-gap').textContent = boundary?.gap === 0 ? '동점' : boundary?.gap != null ? decimal(boundary.gap) : '—';
-  el('candidate-count').textContent = String(snapshot.streamers.length);
+  el('candidate-count').textContent = String(ranked.length+pending.length+reserved.length);
   const query = search.value.trim().toLocaleLowerCase('ko-KR');
   const matches = row => !query || row.name.toLocaleLowerCase('ko-KR').includes(query) || row.soopId.toLowerCase().includes(query);
   const visible = ranked.filter(row => (filter === 'all' || (filter === 'top' ? row.predictedRank <= 70 : row.predictedRank >= 60 && row.predictedRank <= 80)) && matches(row));
@@ -140,20 +142,23 @@ async function load(){
   el('loading').hidden=!!snapshot;el('fetch-error').hidden=true;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   try{
-    const response=await fetch('/assets/data/ranking.json?v=20261201-final',{cache:'no-store',signal:controller.signal});
+    const response=await fetch('/assets/data/ranking.json?v=20261201-eligibility',{cache:'no-store',signal:controller.signal});
     if(!response.ok)throw new Error('통계 파일 응답 오류');
     const next=await response.json();
     if(next.status==='unavailable'||!Array.isArray(next.streamers)||next.streamers.length!==100)throw new Error(next.message||'완전한 후보 100명의 통계가 아직 준비되지 않았습니다.');
     const updated=new Date(latestObservation(next));
     if(!Number.isFinite(updated.getTime()))throw new Error('갱신 시각 검증 실패');
-    rankingView(next,model,basis); // Validate before replacing the last usable display.
+    rankingView(eligibleRankingSnapshot(next),model,basis); // Validate before replacing the last usable display.
     snapshot=next;
-    const reasons={official:'공식 방송',foreign:'해외 방송', 'non-personal':'비개인 채널'};
-    el('exclusion-list').innerHTML=(snapshot.exclusions||[]).map(x=>`<div><span><a href="https://www.trackify.kr/soop/${encodeURIComponent(x.soopId)}" target="_blank" rel="noreferrer">${escape(x.name)} ↗</a><small>${escape(x.soopId)} · ${escape(x.evidence||'수동 확인')}</small></span><span>${escape(reasons[x.reason]||x.reason)}</span></div>`).join('');
+    const activity=snapshot.activityExclusions||[];
+    const reasons={official:'공식 방송',foreign:'해외 방송','non-personal':'비개인 채널',activity:'방송 활동'};
+    const allExclusions=[...(snapshot.exclusions||[]),...activity];
+    el('exclusion-list').innerHTML=allExclusions.map(x=>`<div><span><a href="https://www.trackify.kr/soop/${encodeURIComponent(x.soopId)}" target="_blank" rel="noreferrer">${escape(x.name)} ↗</a><small>${escape(x.soopId)} · ${escape(x.evidence||'수동 확인')}</small></span><span>${escape(reasons[x.reason]||x.reason)}</span></div>`).join('');
     recalculate();
     const manual=snapshot.collectionMode==='manual_partial',batch=manual?snapshot.manualBatchOverride:null;
     const stale = snapshot.status==='stale'||(!snapshot.finalObservationAt&&Date.now()-updated.getTime()>24*60*60*1000);
     const notes=[];
+    if(activity.length)notes.push(`방송 활동 요건으로 ${activity.map(row=>row.name).join('·')} ${activity.length}명을 순위 산정에서 제외했습니다.`);
     if(batch)notes.push(`누적 유저 ${batch.updatedViewerCandidates??batch.updatedCandidates}명·별풍선 ${batch.updatedBalloonCandidates??batch.updatedCandidates}명을 수동 갱신했습니다. 후원자 수는 마지막 확인값을 유지합니다.${batch.retainedCandidates?` 미갱신 ${batch.retainedCandidates}명(${(batch.retainedCandidateNames||[]).join(', ')||'상세 기준일 확인'})은 이전 값입니다.`:''}`);
     else if(manual)notes.push(`띵귤 자료는 수동 반영됐으며, 경쟁자 자료 기준은 ${formatDate(snapshot.competitorDataAsOf)}입니다.`);
     if(pending.length)notes.push(`후원 통계 비공개 ${pending.length}명(${pending.map(r=>r.name).join(', ')})은 산정 대기입니다. 순위와 TOP70은 점수 계산 ${ranked.length}명${fixedSupport.length?`(후원 가정 고정 ${fixedSupport.length}명 포함)`:``}${reserved.length?`·TOP70 가정 ${reserved.length}명`:``} 기준 잠정 결과입니다.`);

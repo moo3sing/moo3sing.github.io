@@ -1,4 +1,5 @@
 import {calculateRanking} from './ranking.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 import {calendarHorizon} from './live-target.js?v=20261113-time';
 import {projectRollingCandidates} from './rolling-target.js?v=20261113-time';
 import {top70Reservations,includeReservations,fixedSupportCandidates} from './ranking-exceptions.js?v=20261019-fixed';
@@ -6,6 +7,7 @@ import {top70Reservations,includeReservations,fixedSupportCandidates} from './ra
 // Use the same candidate projection as the main simulation, without running its target solver.
 export function rankingView(snapshot, model='rank', basis='forecast', now=new Date()) {
   if(!['forecast','actual'].includes(basis))throw new Error('알 수 없는 집계 기준');
+  snapshot=eligibleRankingSnapshot(snapshot);
   const horizon=calendarHorizon(now);
   const reserved=top70Reservations(snapshot),fixed=fixedSupportCandidates(snapshot,horizon,now);
   const ids=new Set([...reserved.map(row=>row.soopId),...fixed.map(row=>row.actual.soopId)]);

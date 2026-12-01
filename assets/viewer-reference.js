@@ -1,8 +1,10 @@
 import {SIMULATION_CONFIG} from './simulation-config.js';
 import {recentSevenDayPace,usesRecentSevenDays} from './recent-pace.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 
 /** Display-only viewer 100% reference; never feeds a scoring model or SafeTarget. */
 export function viewerOnlyReference(snapshot, report, options={}) {
+ snapshot=eligibleRankingSnapshot(snapshot);
  const {targetId,cutoffRank}={...SIMULATION_CONFIG,...options};
  if(!Number.isSafeInteger(cutoffRank)||cutoffRank<1)throw new Error('Invalid viewer cutoff');
  const projected=new Map(report.projectedRows.map(row=>[row.soopId,row.cumulativeUsers]));

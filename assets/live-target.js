@@ -1,5 +1,6 @@
 import {fixedSupportScores, calculateForecastRanking, minimumAdditional, rankForAdditional} from './simulation.js';
 import {SIMULATION_CONFIG} from './simulation-config.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 import {top70Reservations,rankBounds,fixedSupportCandidates} from './ranking-exceptions.js?v=20261019-fixed';
 const DAY=86400000, START=Date.parse('2026-10-01T00:00:00+09:00'), NOV=Date.parse('2026-11-01T00:00:00+09:00');
 export const SEASON_END=Date.parse('2026-12-01T00:00:00+09:00');
@@ -21,6 +22,7 @@ export function dampedDays(days){
  return total+fraction/(1+(whole+1)/60);
 }
 export function liveTargets(snapshot,now=new Date(),options={}) {
+ snapshot=eligibleRankingSnapshot(snapshot);
  const horizon=calendarHorizon(now),config={...SIMULATION_CONFIG,...options};
  const reserved=top70Reservations(snapshot,config.cutoffRank),reservedCount=reserved.length;
  const scoreConfig={...config,cutoffRank:config.cutoffRank-reservedCount};

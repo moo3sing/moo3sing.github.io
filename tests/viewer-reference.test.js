@@ -74,7 +74,7 @@ test('current production snapshot reuses competitor projections and never change
  const snapshot=JSON.parse(readFileSync(new URL('../assets/data/ranking.json',import.meta.url),'utf8'));
  const report=rollingTargets(snapshot,new Date(snapshot.updatedAt)),before=JSON.stringify({snapshot,report});
  const result=viewerOnlyReference(snapshot,report);
- assert.equal(result.candidateCount,snapshot.streamers.length);
+ assert.equal(result.candidateCount,snapshot.streamers.length-(snapshot.activityExclusions?.length||0));
  if(report.horizon.ended){
   assert.equal(result.remaining,null);
   assert.equal(result.requiredFinal,null);

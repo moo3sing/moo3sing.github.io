@@ -1,6 +1,7 @@
 import {projectRollingCandidates} from './rolling-target.js?v=20261113-time';
 import {dynamicTargets} from './dynamic-target.js?v=20261113-time';
 import {usesRecentSevenDays} from './recent-pace.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 
 /** Model cards compare the same three cases as the top conservative goal. */
 export function conservativeModelGoals(scenarios){
@@ -24,6 +25,7 @@ export function conservativeModelGoals(scenarios){
 
 /** Compare trend assumptions with the same cohort, weights and exact TOP70 solver. */
 export function goalScenarios(snapshot,now=new Date(),options={}){
+ snapshot=eligibleRankingSnapshot(snapshot);
  const recentProjection=projectRollingCandidates(snapshot,now);
  // Removing only the new pace input selects the original, continuously updated rolling model.
  const originalProjection=projectRollingCandidates({...snapshot,recentTrend:undefined},now);

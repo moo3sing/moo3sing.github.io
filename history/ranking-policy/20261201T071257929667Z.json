@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-01T16:12:57.929667+09:00",
+  "observationAt": "2026-12-01T00:00:00+09:00",
+  "activityExclusions": [
+    {
+      "soopId": "yuambo",
+      "name": "염보성",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    },
+    {
+      "soopId": "pookygamja",
+      "name": "김인호",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    },
+    {
+      "soopId": "kiss281004",
+      "name": "피넛",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    }
+  ],
+  "observedMetricsUnchanged": true,
+  "baselineUnchanged": true,
+  "previousSnapshotSha256": "e7f01df6db4552595beaa2c1a585c0b019ffc3e690dad2798dc165b83a4cd782",
+  "candidateCount": 97,
+  "scoredCount": 96,
+  "ranksBefore": {
+    "rank": 61,
+    "ratio": 66,
+    "minmax": 66,
+    "log": 61
+  },
+  "ranksAfter": {
+    "rank": 59,
+    "ratio": 63,
+    "minmax": 63,
+    "log": 59
+  }
+}

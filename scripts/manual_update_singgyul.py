@@ -80,7 +80,8 @@ def prepare(old,values,observed,applied,allow_correction,root=ROOT):
             if row:
                 row.update({k:target[k] for k in KEYS.values()});row['observedAt']=observed.isoformat()
     report=calculate_targets(root,working,applied)
-    expected_scored=len(working['streamers'])-report['dynamic']['pendingCount']-report['dynamic'].get('reservedCount',0)
+    eligible_count=len(working['streamers'])-len(working.get('activityExclusions',[]))
+    expected_scored=eligible_count-report['dynamic']['pendingCount']-report['dynamic'].get('reservedCount',0)
     if len(report['dynamic']['projectedRows'])!=expected_scored or len(report['dynamic']['models'])!=3:
         raise ValueError('전체 후보/세 모델 계산이 완료되지 않았습니다')
     if old['simulationBaseline']!=working['simulationBaseline'] or old['supportBaseline']!=working['supportBaseline']:

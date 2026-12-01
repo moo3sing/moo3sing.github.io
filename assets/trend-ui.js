@@ -1,4 +1,4 @@
-import {trendView,MODEL_NAMES} from './trend-data.js?v=20261112-partial';
+import {trendView,MODEL_NAMES} from './trend-data.js?v=20261201-eligibility';
 
 const el=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'—';
 const people=n=>Number.isFinite(n)?fmt(n)+'명':'—';
@@ -101,7 +101,8 @@ function render(){
  const name=view.selectedRival?.name||'경계 경쟁자 중앙값',latest=view.series.at(-1);
  const targetRates=view.series.filter(row=>row.targetDaily!==null),recent=targetRates.at(-1),prior=targetRates.at(-2);
  text('trend-range',`${date(view.first.observedAt)}–${stamp(view.last.observedAt)} · ${view.series.length}회 관측`);
- text('trend-cohort',`${MODEL_NAMES[model]} 기준, 마지막 관측의 11월 말 예상 65–75위 중 띵귤을 제외한 ${view.rivals.length}명을 같은 명단으로 비교합니다.`);
+ const eligibilityNote=snapshot.activityExclusions?.length?' 마감 순위에는 방송 활동 제외 기준을 반영했고, 이전 순위는 당시 후보군 기준입니다.':'';
+ text('trend-cohort',`${MODEL_NAMES[model]} 기준, 마지막 관측의 11월 말 예상 65–75위 중 띵귤을 제외한 ${view.rivals.length}명을 같은 명단으로 비교합니다.${eligibilityNote}`);
  text('trend-member-names',view.rivals.map(row=>`${row.name}(${row.rank}위)`).join(' · '));
  text('trend-rival-legend',name);text('trend-selected-model',`${MODEL_NAMES[model]} · 최근 7일 기준 · 관측 당시 같은 계산 방식`);
  text('trend-growth-title',mode==='total'?'실제 누적 유저 추이':'관측 사이의 하루 평균 증가');

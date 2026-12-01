@@ -131,7 +131,8 @@ def prepare(snapshot,source_text,observed,policy,root=ROOT,source_sort='balloon_
             updated=next(r for r in working['streamers'] if r['soopId']==row['soopId'])
             row.update(cumulativeUsers=updated['cumulativeUsers'],balloonCount=updated['balloonCount'],metricObservedAt=copy.deepcopy(updated['metricObservedAt']))
     report=calculate_targets(root,working,observed)
-    expected_scored=len(working['streamers'])-report['dynamic']['pendingCount']-report['dynamic'].get('reservedCount',0)
+    eligible_count=len(working['streamers'])-len(working.get('activityExclusions',[]))
+    expected_scored=eligible_count-report['dynamic']['pendingCount']-report['dynamic'].get('reservedCount',0)
     if len(report['dynamic']['projectedRows'])!=expected_scored or len(report['dynamic']['models'])!=3:raise ValueError('Complete existing cohort calculation required')
     for key in ('simulationBaseline','supportBaseline','rollingForecast','forecast','exclusions'):
         if working[key]!=snapshot[key]:raise ValueError('Protected input changed: '+key)

@@ -1,5 +1,6 @@
 import {calculateRanking} from './ranking.js';
 import {includeReservations} from './ranking-exceptions.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 
 const DAY=86400000;
 export const MODEL_NAMES={rank:'순위형',ratio:'1위 대비',minmax:'Min-Max'};
@@ -9,6 +10,7 @@ export function median(values){
 }
 /** The live point uses the saved observation-time forecast, never today's calendar on old data. */
 export function currentObservation(snapshot){
+ snapshot=eligibleRankingSnapshot(snapshot);
  const report=snapshot.targetResults?.dynamic,batch=snapshot.manualBatchOverride;
  if(!report||report.updatedAt!==snapshot.updatedAt||report.models?.length!==3||(snapshot.status&&snapshot.status!=='ok'))return null;
  const automatic=snapshot.collectionMode==='automatic',manual=snapshot.manualOverride;

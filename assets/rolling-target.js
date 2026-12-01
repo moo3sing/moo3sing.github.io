@@ -3,6 +3,7 @@ import {dynamicTargets as legacyTargets} from './dynamic-target.js?v=20261113-ti
 const KEYS=['cumulativeUsers','donorCount','balloonCount'];
 import {fixedSupportCandidates} from './ranking-exceptions.js?v=20261019-fixed';
 import {recentSevenDayPace,usesRecentSevenDays} from './recent-pace.js';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 const dateKey=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
 const timeOf=value=>Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(value)?value+'T00:00:00+09:00':value);
 const elapsed=(from,to)=>Math.max(0,(timeOf(to)-timeOf(from))/86400000);
@@ -28,6 +29,7 @@ export function rollingMetric(base,current,sep,october,anchor,key,observedDate,a
  return {...blendPace(previous,current-anchorRow[key],days),period:'2026-11',novemberBasis:'Oct31 last observation + November annual unique/cumulative actual',baseMonths:base.months,baseWeights:base.weights,fallbackReason:base.fallbackReason,anchorObservedAt:anchor.observedAt,anchorStatus:anchor.status};
 }
 export function projectRollingCandidates(snapshot,now=new Date()){
+ snapshot=eligibleRankingSnapshot(snapshot);
  const horizon=calendarHorizon(now);
  if(snapshot.simulationBaseline?.status!=='locked'||snapshot.rollingForecast?.method!=='recent_trend_actual_rolling')throw new Error('최근 추세 자료가 준비되지 않았습니다.');
  const originals=new Map(snapshot.simulationBaseline.rows.map(r=>[r.soopId,r]));

@@ -1,10 +1,11 @@
 import {goalScenarios,conservativeModelGoals} from './goal-scenarios.js?v=20261113-time';
 const el=id=>document.getElementById(id),fmt=n=>n===null?'—':n.toLocaleString('ko-KR'),names={rank:'순위형',ratio:'1위 대비',minmax:'Min-Max',log:'Log'};
 import {rankLabel} from './ranking-exceptions.js?v=20261019-fixed';
-import {updateTrends} from './trend-ui.js?v=20261201-final';
+import {updateTrends} from './trend-ui.js?v=20261201-eligibility';
 import {viewerOnlyReference} from './viewer-reference.js?v=20261112-seven';
 import {MODELS} from './ranking.js';
 import {rankingView,latestObservation} from './ranking-view.js?v=20261113-time';
+import {eligibleRankingSnapshot} from './ranking-eligibility.js';
 import {setupSeasonWrapUp} from './season-wrap-up.js?v=20261201-fireworks';
 let snapshot;
 let seasonEnded=false,requestNumber=0;
@@ -15,16 +16,17 @@ const wrapUp=setupSeasonWrapUp(()=>{
 });
 function render(){
  const calculationTime=new Date();
+ const eligible=eligibleRankingSnapshot(snapshot);
  const rankObserved=latestObservation(snapshot),rankDate=el('current-ranks-observed');
  const finalObservation=snapshot.finalObservationAt;
  const formatDate=value=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value)).replaceAll('-','.');
  const formatRankTime=value=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value))+' KST';
  const currentRanks=Object.keys(MODELS).map(key=>{
-  const row=rankingView(snapshot,key,'actual',calculationTime).ranked.find(candidate=>candidate.soopId==='singgyul');
+  const row=rankingView(eligible,key,'actual',calculationTime).ranked.find(candidate=>candidate.soopId==='singgyul');
   return {key,label:MODELS[key].label+(key==='log'?' · 실험':''),rank:row?rankLabel(row.rankRange,row.predictedRank)+'위':'산정 대기'};
  });
  wrapUp.update(rankObserved,currentRanks);
- const scenarios=goalScenarios(snapshot,calculationTime),r=scenarios.recent,original=scenarios.original,conservative=scenarios.conservative,ended=r.horizon.ended;
+ const scenarios=goalScenarios(eligible,calculationTime),r=scenarios.recent,original=scenarios.original,conservative=scenarios.conservative,ended=r.horizon.ended;
  const selectedModel=r.models.find(m=>m.model===r.safeModel);
  el('content').hidden=false;el('retry').hidden=true;
  el('current-model-ranks').replaceChildren(...currentRanks.map(({key,label,rank})=>{
@@ -76,9 +78,9 @@ function render(){
  const recentViewers=r.projectedRows.filter(row=>row.forecast?.metrics?.cumulativeUsers?.paceSource==='recent-7d-average').length;
  const partialViewers=r.projectedRows.filter(row=>row.forecast?.metrics?.cumulativeUsers?.paceSource==='recent-partial-average').length;
  el('recent-trend-note').textContent=snapshot.recentTrend?`최근 7일: 평균 ${recentViewers}명${partialViewers?` · 단기 관측 ${partialViewers}명`:""} · 대체 추세 ${r.projectedRows.length-recentViewers-partialViewers}명 · 대기 ${r.pendingCount+r.reservedCount}명`:'';
- el('support-state').textContent=ended?`마감 순위 · 전체 후보 ${snapshot.streamers.length}명`:`상·하위 경쟁자 추세 반영 · 전체 후보 ${snapshot.streamers.length}명`;
+ el('support-state').textContent=ended?`마감 순위 · 분석 후보 ${eligible.streamers.length}명`:`상·하위 경쟁자 추세 반영 · 전체 후보 ${eligible.streamers.length}명`;
  try{
-  const reference=viewerOnlyReference(snapshot,r);
+  const reference=viewerOnlyReference(eligible,r);
   el('viewer-reference-value').textContent=ended?'심사 종료':fmt(reference.remaining)+'명';
   el('viewer-reference-note').textContent=ended?'마지막 관측값 기준 · 안전 목표 미포함':'TOP70까지 앞으로 필요한 누적 · 경쟁자 최근 7일 추세 반영';
  }catch(error){
@@ -92,8 +94,13 @@ function render(){
  el('pace-state').textContent=ended?'마감 관측 이후 추세 계산 종료':snapshot.recentTrend?`최근 7일 관측 증가 속도 · 시청자 하루 평균 ${fmt(Math.round(viewerPace.forecastDailyPace))}명 · 비교 가능한 관측 ${Number(viewerPace.observedDays||0).toFixed(1)}일${viewerPace.fallbackReason?' · '+viewerPace.fallbackReason:''}`:`최근 추세와 10~11월 실제 데이터를 함께 반영한 예측 · 유저 actual 비중 ${(viewerPace.actualWeight*100).toFixed(1)}%`;
  const exceptionNote=el('ranking-exception-note');
  if(exceptionNote){
- exceptionNote.hidden=!(r.reservedCount||r.fixedSupportCount);
+ const activity=snapshot.activityExclusions||[];
+ exceptionNote.hidden=!(r.reservedCount||r.fixedSupportCount||activity.length);
  exceptionNote.textContent=r.fixedSupportCount?`${r.fixedSupport.map(row=>`${row.name}: 별풍선 ${fmt(row.balloonCount)}개·후원자 ${fmt(row.donorCount)}명 가정 고정`).join('; ')}. 원본 비공개 값은 보존합니다. 누적 유저는 새 자료로 갱신하며, 미래 유저는 최근 7일 관측 추세를 우선 사용하고, 관측이 부족하면 기존 추세로 대체합니다.`:r.reservedCount?`${r.reserved.map(row=>row.name).join(', ')}는 사용자 요청에 따라 TOP70 ${r.reservedCount}자리를 가정합니다. 비공개 후원 수치는 채우지 않으며, 순위 범위가 있으면 메인에는 보수값을 표시합니다.`:'';
+ if(activity.length){
+  const activityNote=`방송 활동 요건으로 ${activity.map(row=>row.name).join('·')} ${activity.length}명을 순위 산정에서 제외했습니다.`;
+  exceptionNote.textContent=[activityNote,exceptionNote.textContent].filter(Boolean).join(' ');
+ }
  }
  const fallback=snapshot.rollingForecast.rows.filter(x=>x.cumulativeUsers.fallbackReason||x.balloonCount.fallbackReason).length;
  el('limits').textContent=`후원 통계 비공개 ${r.pendingCount}명은 산정 대기입니다. 최근 월별 자료가 불완전한 ${fallback}명은 사용 가능한 월 또는 기존 대체 추세를 사용합니다. 후원자는 월별 고유 수를 합산하지 않고 연간 실제 증가와 보수적 기준을 혼합한 추정입니다.`;
@@ -101,7 +108,7 @@ function render(){
 }
 async function load(){
  const request=++requestNumber;
- const version=seasonEnded?`?season=20261201-${Math.floor(Date.now()/60000)}&v=final`:'';
+ const version=seasonEnded?`?season=20261201-${Math.floor(Date.now()/60000)}&v=eligibility`:'?v=20261201-eligibility';
  try{
   const response=await fetch('/assets/data/ranking.json'+version,{cache:'no-store'});
   if(!response.ok)throw new Error('데이터를 불러오지 못했습니다.');

@@ -7352,15 +7352,15 @@
       "models": [
         {
           "model": "rank",
-          "predictedRank": 61,
-          "currentRank": 61,
+          "predictedRank": 59,
+          "currentRank": 59,
           "predictedRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "currentRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "remaining": null,
           "daily": null,
@@ -7369,15 +7369,15 @@
         },
         {
           "model": "ratio",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "daily": null,
@@ -7386,15 +7386,15 @@
         },
         {
           "model": "minmax",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "daily": null,
@@ -7404,7 +7404,7 @@
       ],
       "safe": null,
       "safeModel": "rank",
-      "predictedRank": 61,
+      "predictedRank": 59,
       "currentUsers": 9899348,
       "actualGain": 3389496,
       "daily": null,
@@ -7472,8 +7472,8 @@
       "fixedSupportCount": 1,
       "scoreCutoffRank": 70,
       "predictedRankRange": {
-        "min": 61,
-        "max": 61
+        "min": 59,
+        "max": 59
       }
     },
     "previous": {
@@ -7495,15 +7495,15 @@
       "models": [
         {
           "model": "rank",
-          "predictedRank": 61,
-          "currentRank": 61,
+          "predictedRank": 59,
+          "currentRank": 59,
           "predictedRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "currentRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "remaining": null,
           "requiredFinal": null,
@@ -7516,9 +7516,9 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
-              "score": 59.183673469387756,
-              "weighted": 5.918367346938776,
+              "rank": 39,
+              "score": 60,
+              "weighted": 6,
               "fixed": true
             },
             {
@@ -7527,24 +7527,24 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
-              "score": 81.63265306122449,
-              "weighted": 8.16326530612245,
+              "rank": 17,
+              "score": 83.15789473684211,
+              "weighted": 8.31578947368421,
               "fixed": true
             }
           ]
         },
         {
           "model": "ratio",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "requiredFinal": null,
@@ -7557,7 +7557,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 11.031466129253882,
               "weighted": 1.1031466129253882,
               "fixed": true
@@ -7568,7 +7568,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 3.305944446599157,
               "weighted": 0.3305944446599157,
               "fixed": true
@@ -7577,15 +7577,15 @@
         },
         {
           "model": "minmax",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "requiredFinal": null,
@@ -7598,7 +7598,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 10.109213753528621,
               "weighted": 1.010921375352862,
               "fixed": true
@@ -7609,7 +7609,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 3.2884883002618195,
               "weighted": 0.328848830026182,
               "fixed": true
@@ -7620,15 +7620,15 @@
       "experimentalModels": [
         {
           "model": "log",
-          "predictedRank": 61,
-          "currentRank": 61,
+          "predictedRank": 59,
+          "currentRank": 59,
           "predictedRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "currentRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "remaining": null,
           "requiredFinal": null,
@@ -7641,7 +7641,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 51.844500110269706,
               "weighted": 5.184450011026971,
               "fixed": true
@@ -7652,7 +7652,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 60.44618921398215,
               "weighted": 6.044618921398215,
               "fixed": true
@@ -7663,7 +7663,7 @@
       ],
       "safe": null,
       "safeModel": "rank",
-      "predictedRank": 61,
+      "predictedRank": 59,
       "currentUsers": 9899348,
       "actualGain": 3389496,
       "daily": null,
@@ -7731,8 +7731,8 @@
       "fixedSupportCount": 1,
       "scoreCutoffRank": 70,
       "predictedRankRange": {
-        "min": 61,
-        "max": 61
+        "min": 59,
+        "max": 59
       },
       "target": {
         "actual": {
@@ -8031,36 +8031,6 @@
             "cumulativeUsers": "user_pasted_trackify_table",
             "donorCount": "annual-overview.monthDonors; granularity=month&period=2026",
             "balloonCount": "user_pasted_trackify_table"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "forecast"
-        },
-        {
-          "rankByViewer": 11,
-          "name": "A-염보성!!",
-          "soopId": "yuambo",
-          "category": "스타크래프트",
-          "cumulativeUsers": 33546215,
-          "balloonCount": 70368239,
-          "donorCount": 10315,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": true,
-          "donorSource": "forecast: observed annual unique increments with diminishing marginal growth",
-          "actualGain": {
-            "cumulativeUsers": 72045,
-            "donorCount": 0,
-            "balloonCount": 0
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "balloonCount": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026"
           },
           "actualSource": "mixed_manual",
           "valueKind": "forecast"
@@ -8381,36 +8351,6 @@
             "cumulativeUsers": -1819397,
             "donorCount": 0,
             "balloonCount": 546396
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026",
-            "balloonCount": "user_pasted_trackify_table"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "forecast"
-        },
-        {
-          "rankByViewer": 35,
-          "name": "피넛ㅁ",
-          "soopId": "kiss281004",
-          "category": "",
-          "cumulativeUsers": 19648883,
-          "balloonCount": 2839277,
-          "donorCount": 6129,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": true,
-          "donorSource": "forecast: observed annual unique increments with diminishing marginal growth",
-          "actualGain": {
-            "cumulativeUsers": 0,
-            "donorCount": 0,
-            "balloonCount": 0
           },
           "metricObservedAt": {
             "cumulativeUsers": "2026-12-01T00:00:00+09:00",
@@ -9591,36 +9531,6 @@
             "cumulativeUsers": "user_pasted_trackify_table",
             "donorCount": "annual-overview.monthDonors; granularity=month&period=2026",
             "balloonCount": "user_pasted_trackify_table"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "forecast"
-        },
-        {
-          "rankByViewer": 87,
-          "name": "김인호",
-          "soopId": "pookygamja",
-          "category": "토크/캠방",
-          "cumulativeUsers": 8536819,
-          "balloonCount": 78482890,
-          "donorCount": 4815,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": true,
-          "donorSource": "forecast: observed annual unique increments with diminishing marginal growth",
-          "actualGain": {
-            "cumulativeUsers": 129707,
-            "donorCount": 0,
-            "balloonCount": 4769
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "balloonCount": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026"
           },
           "actualSource": "mixed_manual",
           "valueKind": "forecast"
@@ -10877,15 +10787,15 @@
       "models": [
         {
           "model": "rank",
-          "predictedRank": 61,
-          "currentRank": 61,
+          "predictedRank": 59,
+          "currentRank": 59,
           "predictedRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "currentRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "remaining": null,
           "requiredFinal": null,
@@ -10898,9 +10808,9 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
-              "score": 59.183673469387756,
-              "weighted": 5.918367346938776,
+              "rank": 39,
+              "score": 60,
+              "weighted": 6,
               "fixed": true
             },
             {
@@ -10909,24 +10819,24 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
-              "score": 81.63265306122449,
-              "weighted": 8.16326530612245,
+              "rank": 17,
+              "score": 83.15789473684211,
+              "weighted": 8.31578947368421,
               "fixed": true
             }
           ]
         },
         {
           "model": "ratio",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "requiredFinal": null,
@@ -10939,7 +10849,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 11.031466129253882,
               "weighted": 1.1031466129253882,
               "fixed": true
@@ -10950,7 +10860,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 3.305944446599157,
               "weighted": 0.3305944446599157,
               "fixed": true
@@ -10959,15 +10869,15 @@
         },
         {
           "model": "minmax",
-          "predictedRank": 66,
-          "currentRank": 66,
+          "predictedRank": 63,
+          "currentRank": 63,
           "predictedRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "currentRankRange": {
-            "min": 66,
-            "max": 66
+            "min": 63,
+            "max": 63
           },
           "remaining": null,
           "requiredFinal": null,
@@ -10980,7 +10890,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 10.109213753528621,
               "weighted": 1.010921375352862,
               "fixed": true
@@ -10991,7 +10901,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 3.2884883002618195,
               "weighted": 0.328848830026182,
               "fixed": true
@@ -11002,15 +10912,15 @@
       "experimentalModels": [
         {
           "model": "log",
-          "predictedRank": 61,
-          "currentRank": 61,
+          "predictedRank": 59,
+          "currentRank": 59,
           "predictedRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "currentRankRange": {
-            "min": 61,
-            "max": 61
+            "min": 59,
+            "max": 59
           },
           "remaining": null,
           "requiredFinal": null,
@@ -11023,7 +10933,7 @@
               "weight": 0.1,
               "rankKey": "donorRank",
               "value": 4817,
-              "rank": 41,
+              "rank": 39,
               "score": 51.844500110269706,
               "weighted": 5.184450011026971,
               "fixed": true
@@ -11034,7 +10944,7 @@
               "weight": 0.1,
               "rankKey": "balloonRank",
               "value": 7312574,
-              "rank": 19,
+              "rank": 17,
               "score": 60.44618921398215,
               "weighted": 6.044618921398215,
               "fixed": true
@@ -11045,7 +10955,7 @@
       ],
       "safe": null,
       "safeModel": "rank",
-      "predictedRank": 61,
+      "predictedRank": 59,
       "currentUsers": 9899348,
       "actualGain": 3389496,
       "daily": null,
@@ -11113,8 +11023,8 @@
       "fixedSupportCount": 1,
       "scoreCutoffRank": 70,
       "predictedRankRange": {
-        "min": 61,
-        "max": 61
+        "min": 59,
+        "max": 59
       },
       "target": {
         "actual": {
@@ -12272,119 +12182,6 @@
                   0.3,
                   0.5
                 ],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              }
-            }
-          }
-        },
-        {
-          "rankByViewer": 11,
-          "name": "A-염보성!!",
-          "soopId": "yuambo",
-          "category": "스타크래프트",
-          "cumulativeUsers": 33546215,
-          "balloonCount": 70368239,
-          "donorCount": 10315,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": false,
-          "donorSource": "Annual unique actual + estimated new-to-year rolling growth",
-          "actualGain": {
-            "cumulativeUsers": 72045,
-            "donorCount": 0,
-            "balloonCount": 0
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "balloonCount": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "final_observation",
-          "forecast": {
-            "method": "recent_7d_average",
-            "observedDate": "2026-12-01",
-            "remainingDays": 0,
-            "metrics": {
-              "cumulativeUsers": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 2963.057821922668,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 554.3853729541698,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              },
-              "donorCount": {
-                "elapsedActualDays": 3.0104362037037036,
-                "actualWeight": 0.3007297726536522,
-                "baseWeight": 0.6992702273463478,
-                "recentBaseDailyPace": 5.033333333333333,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 3.5196601443099507,
-                "negativeGainClamped": false,
-                "period": "2026-10",
-                "novemberBasis": "October rolling pace",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "최근 7일 내 유효한 새 관측 없음",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-10-03T15:15:01.688785+00:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-10-04",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": null,
-                "method": "recent_7d_annual_unique_damped"
-              },
-              "balloonCount": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 269.43419652359,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 50.410888515639606,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
                 "fallbackReason": "원본 집계 시각 미제공",
                 "anchorObservedAt": "2026-10-31T14:04:48+09:00",
                 "anchorStatus": "last_observation_not_exact_midnight",
@@ -13804,119 +13601,6 @@
                   0.3,
                   0.5
                 ],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              }
-            }
-          }
-        },
-        {
-          "rankByViewer": 35,
-          "name": "피넛ㅁ",
-          "soopId": "kiss281004",
-          "category": "",
-          "cumulativeUsers": 19648883,
-          "balloonCount": 2839277,
-          "donorCount": 6129,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": false,
-          "donorSource": "Annual unique actual + estimated new-to-year rolling growth",
-          "actualGain": {
-            "cumulativeUsers": 0,
-            "donorCount": 0,
-            "balloonCount": 0
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026",
-            "balloonCount": "user_pasted_trackify_table"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "final_observation",
-          "forecast": {
-            "method": "recent_7d_average",
-            "observedDate": "2026-12-01",
-            "remainingDays": 0,
-            "metrics": {
-              "cumulativeUsers": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 300.7218871940405,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 56.264786449348264,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              },
-              "donorCount": {
-                "elapsedActualDays": 3.0104362037037036,
-                "actualWeight": 0.3007297726536522,
-                "baseWeight": 0.6992702273463478,
-                "recentBaseDailyPace": 11.133333333333333,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 7.785208531122672,
-                "negativeGainClamped": false,
-                "period": "2026-10",
-                "novemberBasis": "October rolling pace",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "최근 7일 내 유효한 새 관측 없음",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-10-03T15:15:01.688785+00:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-10-04",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": null,
-                "method": "recent_7d_annual_unique_damped"
-              },
-              "balloonCount": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 2124.341078396595,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 397.46224738353965,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
                 "fallbackReason": "원본 집계 시각 미제공",
                 "anchorObservedAt": "2026-10-31T14:04:48+09:00",
                 "anchorStatus": "last_observation_not_exact_midnight",
@@ -18948,119 +18632,6 @@
                   0.3,
                   0.5
                 ],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              }
-            }
-          }
-        },
-        {
-          "rankByViewer": 87,
-          "name": "김인호",
-          "soopId": "pookygamja",
-          "category": "토크/캠방",
-          "cumulativeUsers": 8536819,
-          "balloonCount": 78482890,
-          "donorCount": 4815,
-          "status": "ok",
-          "unavailableReason": null,
-          "donorEstimated": false,
-          "donorSource": "Annual unique actual + estimated new-to-year rolling growth",
-          "actualGain": {
-            "cumulativeUsers": 129707,
-            "donorCount": 0,
-            "balloonCount": 4769
-          },
-          "metricObservedAt": {
-            "cumulativeUsers": "2026-12-01T00:00:00+09:00",
-            "donorCount": "2026-10-03T15:15:01.688785+00:00",
-            "balloonCount": "2026-12-01T00:00:00+09:00"
-          },
-          "metricSources": {
-            "cumulativeUsers": "user_pasted_trackify_table",
-            "balloonCount": "user_pasted_trackify_table",
-            "donorCount": "annual-overview.monthDonors; granularity=month&period=2026"
-          },
-          "actualSource": "mixed_manual",
-          "valueKind": "final_observation",
-          "forecast": {
-            "method": "recent_7d_average",
-            "observedDate": "2026-12-01",
-            "remainingDays": 0,
-            "metrics": {
-              "cumulativeUsers": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 4819.138879035119,
-                "actualGain": 74003,
-                "actualDailyPace": 2433.2419991231914,
-                "forecastDailyPace": 2879.6410946163355,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "원본 집계 시각 미제공",
-                "anchorObservedAt": "2026-10-31T14:04:48+09:00",
-                "anchorStatus": "last_observation_not_exact_midnight",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-12-01T00:00:00+09:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-12-01",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": 0,
-                "method": "recent_7d_average"
-              },
-              "donorCount": {
-                "elapsedActualDays": 3.0104362037037036,
-                "actualWeight": 0.3007297726536522,
-                "baseWeight": 0.6992702273463478,
-                "recentBaseDailyPace": 6.8,
-                "actualGain": 0,
-                "actualDailyPace": 0,
-                "forecastDailyPace": 4.755037545955165,
-                "negativeGainClamped": false,
-                "period": "2026-10",
-                "novemberBasis": "October rolling pace",
-                "baseMonths": [],
-                "baseWeights": [],
-                "fallbackReason": "최근 7일 내 유효한 새 관측 없음",
-                "paceSource": "previous-trend-fallback",
-                "windowDays": 7,
-                "observedDays": 0,
-                "windowEnd": "2026-10-03T15:15:01.688785+00:00",
-                "boundaryEstimated": false,
-                "observedDate": "2026-10-04",
-                "forecastRemaining": 0,
-                "projectedOctRemaining": null,
-                "method": "recent_7d_annual_unique_damped"
-              },
-              "balloonCount": {
-                "elapsedActualDays": 30.413333333333334,
-                "actualWeight": 0.8129009265858874,
-                "baseWeight": 0.18709907341411258,
-                "recentBaseDailyPace": 410.8974813763747,
-                "actualGain": 906,
-                "actualDailyPace": 29.789565979833405,
-                "forecastDailyPace": 101.0945038213103,
-                "negativeGainClamped": false,
-                "period": "2026-11",
-                "novemberBasis": "Oct31 last observation + November annual unique/cumulative actual",
-                "baseMonths": [],
-                "baseWeights": [],
                 "fallbackReason": "원본 집계 시각 미제공",
                 "anchorObservedAt": "2026-10-31T14:04:48+09:00",
                 "anchorStatus": "last_observation_not_exact_midnight",
@@ -32108,7 +31679,7 @@
       }
     ]
   },
-  "rankingPolicyUpdatedAt": "2026-10-19T14:47:33.832832+09:00",
+  "rankingPolicyUpdatedAt": "2026-12-01T16:12:57.929667+09:00",
   "trendHistory": {
     "version": 2,
     "modelVersion": "recent-seven-day-continuous-time-v2",
@@ -110426,5 +109997,25 @@
       }
     ]
   },
-  "finalObservationAt": "2026-12-01T00:00:00+09:00"
+  "finalObservationAt": "2026-12-01T00:00:00+09:00",
+  "activityExclusions": [
+    {
+      "soopId": "yuambo",
+      "name": "염보성",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    },
+    {
+      "soopId": "pookygamja",
+      "name": "김인호",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    },
+    {
+      "soopId": "kiss281004",
+      "name": "피넛",
+      "reason": "activity",
+      "evidence": "사용자 지정 방송 활동 요건"
+    }
+  ]
 }
