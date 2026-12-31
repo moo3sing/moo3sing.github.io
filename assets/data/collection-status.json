@@ -24,7 +24,7 @@
     "maxFullAttemptsPerKstDay": 1,
     "retryOnFailure": false,
     "minRequestIntervalSeconds": 2.0,
-    "nextScheduledKST": "2027-01-01T03:15:00+09:00",
+    "nextScheduledKST": "2027-01-02T03:15:00+09:00",
     "blockedUntil": null,
     "nextEligibleDailyKST": null
   },
